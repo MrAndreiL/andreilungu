@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andrei Lungu — Computer Science PhD Student</title>
+  <meta name="description" content="Academic homepage of Andrei Lungu, PhD Student in Computer Science at Alexandru Ioan Cuza University of Iași. Researching Machine Learning for Dynamic Community Detection in Large Dynamic Graphs." />
+
+  <!-- Marked.js for clean Markdown rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #222222;
+      --muted: #555555;
+      --border: #e5e5e5;
+      --link: #1a4d8f;
+      --link-hover: #0f3261;
+      --font-serif: Georgia, "Source Serif 4", "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Navigation */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      gap: 16px;
+    }
+
+    .site-brand {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .site-brand:hover {
+      text-decoration: none;
+      color: var(--link);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+      overflow-x: auto;
+    }
+
+    nav a {
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    main {
+      padding-bottom: 48px;
+    }
+
+    section {
+      padding: 42px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      color: var(--text);
+      margin-top: 0;
+      line-height: 1.3;
+    }
+
+    h1 {
+      font-size: 1.95rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin: 0 0 14px 0;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .empty-state {
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-style: italic;
+      margin: 4px 0 0 0;
+    }
+
+    /* About */
+    .profile-meta {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .profile-links {
+      font-size: 0.93rem;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      align-items: center;
+    }
+
+    .sep {
+      color: #cccccc;
+    }
+
+    /* Articles list */
+    .article-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .article-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 16px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      align-items: baseline;
+    }
+
+    .article-item:first-child {
+      border-top: none;
+      padding-top: 4px;
+    }
+
+    .article-date {
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .article-title-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0 0 2px 0;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--link);
+      cursor: pointer;
+      text-align: left;
+      display: inline-block;
+    }
+
+    .article-title-btn:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    .article-meta-line {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .link-danger {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #9e2a2b;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    .link-danger:hover {
+      text-decoration: underline;
+    }
+
+    /* Projects subsections */
+    .project-subsection {
+      margin-top: 24px;
+    }
+
+    .project-subsection:first-of-type {
+      margin-top: 8px;
+    }
+
+    /* Write Article Editor */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 180px 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label.form-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      padding: 8px 10px;
+      border: 1px solid #d0d0d0;
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 2px;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--link);
+    }
+
+    textarea#ed-body {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      min-height: 240px;
+      resize: vertical;
+    }
+
+    .editor-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .tab-group {
+      display: inline-flex;
+      border: 1px solid #d0d0d0;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .tab-btn {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border: none;
+      background: #f7f7f7;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn + .tab-btn {
+      border-left: 1px solid #d0d0d0;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .preview-pane {
+      border: 1px solid #d0d0d0;
+      border-radius: 2px;
+      padding: 14px 16px;
+      min-height: 240px;
+      background: #ffffff;
+      display: none;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    button.btn {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      padding: 6px 13px;
+      border: 1px solid #cccccc;
+      background: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
+    button.btn:hover {
+      background: #f5f5f5;
+      border-color: #999999;
+    }
+
+    button.btn-primary {
+      background: var(--link);
+      border-color: var(--link);
+      color: #ffffff;
+    }
+
+    button.btn-primary:hover {
+      background: var(--link-hover);
+      border-color: var(--link-hover);
+    }
+
+    .status-msg {
+      font-size: 0.85rem;
+      color: #215732;
+      margin-left: 6px;
+    }
+
+    /* Prose (Markdown content) */
+    .prose h1, .prose h2, .prose h3 {
+      margin-top: 1.25em;
+      margin-bottom: 0.5em;
+    }
+    .prose h1 { font-size: 1.45rem; }
+    .prose h2 { font-size: 1.2rem; }
+    .prose h3 { font-size: 1.05rem; }
+    .prose p { margin-bottom: 0.9em; }
+    .prose ul, .prose ol { margin: 0 0 0.9em 0; padding-left: 22px; }
+    .prose code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      background: #f5f5f5;
+      padding: 1px 4px;
+    }
+    .prose pre {
+      background: #f5f5f5;
+      border: 1px solid var(--border);
+      padding: 12px;
+      overflow-x: auto;
+      margin-bottom: 1em;
+    }
+    .prose pre code {
+      background: none;
+      padding: 0;
+    }
+    .prose blockquote {
+      margin: 0 0 1em 0;
+      padding: 4px 14px;
+      border-left: 3px solid #d0d0d0;
+      color: var(--muted);
+    }
+
+    /* Article Reader Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 40px 16px;
+      z-index: 40;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 720px;
+      border: 1px solid #d0d0d0;
+      padding: 32px 36px;
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: #ffffff;
+      border: 1px solid #cccccc;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 4px 10px;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
+    .modal-close:hover {
+      color: var(--text);
+      border-color: #999999;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 18px;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .article-item {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+      .modal-sheet {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#about" class="site-brand">Andrei Lungu</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#articles">Articles</a>
+        <a href="#write">Write</a>
+        <a href="#projects">Projects</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. About Section -->
+    <section id="about">
+      <h1>Andrei Lungu</h1>
+      <div class="profile-meta">
+        PhD Student in Computer Science<br />
+        Faculty of Computer Science, Alexandru Ioan Cuza University of Iași (UAIC), Romania
+      </div>
+      <div class="profile-links">
+        <a href="mailto:andrei.lungu@student.uaic.ro">andrei.lungu@student.uaic.ro</a>
+        <span class="sep">|</span>
+        <a href="https://github.com/MrAndreiL" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+
+      <p>
+        I am a first-year PhD student in Computer Science at the Alexandru Ioan Cuza University of Iași.
+        My research focuses on Machine Learning for Dynamic Community Detection in Large Dynamic Graphs.
+      </p>
+    </section>
+
+    <!-- 2. Articles Section -->
+    <section id="articles">
+      <h2>Articles</h2>
+      <div id="articles-container">
+        <!-- Populated by JavaScript -->
+      </div>
+    </section>
+
+    <!-- 3. Write Article Section -->
+    <section id="write">
+      <h2>Write</h2>
+      <p class="muted" style="font-size: 0.92rem; margin-bottom: 18px;">
+        Draft an article in Markdown. Publish locally to this browser (saved in <code>localStorage</code>), download as a <code>.md</code> file, or copy the JSON entry to add permanently to <code>DEFAULT_ARTICLES</code> in <code>index.html</code> for GitHub Pages.
+      </p>
+
+      <div class="form-row">
+        <div>
+          <label class="form-label" for="ed-title">Title</label>
+          <input type="text" id="ed-title" placeholder="Article title" />
+        </div>
+        <div>
+          <label class="form-label" for="ed-date">Date</label>
+          <input type="date" id="ed-date" />
+        </div>
+        <div>
+          <label class="form-label" for="ed-tag">Category / Tag</label>
+          <input type="text" id="ed-tag" placeholder="e.g., Notes" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="editor-toolbar">
+          <label class="form-label" for="ed-body" style="margin: 0;">Body (Markdown)</label>
+          <div class="tab-group" role="tablist" aria-label="Editor view">
+            <button type="button" class="tab-btn active" id="tab-write" role="tab" aria-selected="true">Write</button>
+            <button type="button" class="tab-btn" id="tab-preview" role="tab" aria-selected="false">Preview</button>
+          </div>
+        </div>
+        <textarea id="ed-body" placeholder="Write your article in Markdown..."></textarea>
+        <div id="ed-preview" class="preview-pane prose" aria-live="polite"></div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="btn-publish" class="btn btn-primary">Publish to this page (localStorage)</button>
+        <button type="button" id="btn-dl-md" class="btn">Download .md</button>
+        <button type="button" id="btn-copy-json" class="btn">Copy JSON</button>
+        <span id="editor-status" class="status-msg" role="status"></span>
+      </div>
+    </section>
+
+    <!-- 4. Projects Section -->
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <div class="project-subsection">
+        <h3>Large Projects</h3>
+        <p class="empty-state">No projects added yet. Interactive demos will be added here as they are built.</p>
+      </div>
+
+      <div class="project-subsection">
+        <h3>Small Projects / Experiments</h3>
+        <p class="empty-state">No projects added yet. Interactive demos will be added here as they are built.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="container">
+    &copy; 2026 Andrei Lungu &middot; Alexandru Ioan Cuza University of Iași &middot; Hosted on GitHub Pages
+  </footer>
+
+  <!-- Article Reader Modal -->
+  <div id="article-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <button type="button" id="modal-close" class="modal-close">Close</button>
+      <div class="mono muted" id="modal-meta" style="margin-bottom: 6px;"></div>
+      <h2 id="modal-title" style="font-size: 1.5rem; margin-bottom: 18px;"></h2>
+      <div id="modal-body" class="prose"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'andrei_lungu_articles_v1';
+
+    // Add permanent articles here before committing to GitHub Pages.
+    const DEFAULT_ARTICLES = [];
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getSavedArticles() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function getAllArticles() {
+      const all = [...getSavedArticles(), ...DEFAULT_ARTICLES];
+      all.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      return all;
+    }
+
+    function renderArticles() {
+      const container = document.getElementById('articles-container');
+      const articles = getAllArticles();
+      const localIds = new Set(getSavedArticles().map(a => a.id));
+
+      if (articles.length === 0) {
+        container.innerHTML = '<p class="empty-state">No articles published yet.</p>';
+        return;
+      }
+
+      container.innerHTML = '<ul class="article-list">' + articles.map(article => {
+        const isLocal = localIds.has(article.id);
+        const tagText = article.tag ? escapeHtml(article.tag) : '';
+        return `
+          <li class="article-item">
+            <span class="article-date">${escapeHtml(article.date)}</span>
+            <div>
+              <button type="button" class="article-title-btn" data-id="${escapeHtml(article.id)}">
+                ${escapeHtml(article.title)}
+              </button>
+              <div class="article-meta-line">
+                ${tagText ? tagText : ''}${tagText && isLocal ? ' &middot; ' : ''}${isLocal ? 'Saved locally &middot; <button type="button" class="link-danger" data-delete-id="' + escapeHtml(article.id) + '">Delete</button>' : ''}
+              </div>
+            </div>
+          </li>
+        `;
+      }).join('') + '</ul>';
+
+      container.querySelectorAll('.article-title-btn').forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.dataset.id));
+      });
+
+      container.querySelectorAll('[data-delete-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const remaining = getSavedArticles().filter(a => a.id !== btn.dataset.deleteId);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(remaining));
+          renderArticles();
+          showStatus('Deleted local article.');
+        });
+      });
+    }
+
+    /* Reader Modal */
+    const modal = document.getElementById('article-modal');
+    const modalClose = document.getElementById('modal-close');
+
+    function openModal(id) {
+      const article = getAllArticles().find(a => a.id === id);
+      if (!article) return;
+      const meta = [article.date, article.tag].filter(Boolean).join(' · ');
+      document.getElementById('modal-meta').textContent = meta;
+      document.getElementById('modal-title').textContent = article.title;
+      document.getElementById('modal-body').innerHTML = marked.parse(article.content || '');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+
+    /* Write Article Editor */
+    const edTitle = document.getElementById('ed-title');
+    const edDate = document.getElementById('ed-date');
+    const edTag = document.getElementById('ed-tag');
+    const edBody = document.getElementById('ed-body');
+    const edPreview = document.getElementById('ed-preview');
+    const tabWrite = document.getElementById('tab-write');
+    const tabPreview = document.getElementById('tab-preview');
+    const statusEl = document.getElementById('editor-status');
+
+    edDate.value = new Date().toISOString().slice(0, 10);
+
+    function showStatus(msg) {
+      statusEl.textContent = msg;
+      clearTimeout(showStatus._t);
+      showStatus._t = setTimeout(() => { statusEl.textContent = ''; }, 3000);
+    }
+
+    function setEditorMode(mode) {
+      if (mode === 'preview') {
+        const md = edBody.value.trim();
+        edPreview.innerHTML = md ? marked.parse(md) : '<p class="empty-state">Nothing to preview yet.</p>';
+        edBody.style.display = 'none';
+        edPreview.style.display = 'block';
+        tabWrite.classList.remove('active');
+        tabPreview.classList.add('active');
+        tabWrite.setAttribute('aria-selected', 'false');
+        tabPreview.setAttribute('aria-selected', 'true');
+      } else {
+        edBody.style.display = 'block';
+        edPreview.style.display = 'none';
+        tabWrite.classList.add('active');
+        tabPreview.classList.remove('active');
+        tabWrite.setAttribute('aria-selected', 'true');
+        tabPreview.setAttribute('aria-selected', 'false');
+      }
+    }
+
+    tabWrite.addEventListener('click', () => setEditorMode('write'));
+    tabPreview.addEventListener('click', () => setEditorMode('preview'));
+
+    function slugify(str) {
+      return (str || 'article').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'article';
+    }
+
+    function buildDraft() {
+      const title = edTitle.value.trim() || 'Untitled';
+      const date = edDate.value || new Date().toISOString().slice(0, 10);
+      const tag = edTag.value.trim();
+      const content = edBody.value;
+      return {
+        id: `${date}-${slugify(title)}-${Date.now().toString(36)}`,
+        date,
+        title,
+        tag,
+        content
+      };
+    }
+
+    document.getElementById('btn-publish').addEventListener('click', () => {
+      if (!edTitle.value.trim() || !edBody.value.trim()) {
+        showStatus('Enter a title and body first.');
+        return;
+      }
+      const saved = getSavedArticles();
+      saved.unshift(buildDraft());
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      renderArticles();
+      edTitle.value = '';
+      edTag.value = '';
+      edBody.value = '';
+      setEditorMode('write');
+      showStatus('Published to this page (localStorage).');
+    });
+
+    document.getElementById('btn-dl-md').addEventListener('click', () => {
+      const d = buildDraft();
+      const frontmatter = `---\ntitle: "${d.title}"\ndate: ${d.date}\ntag: "${d.tag}"\n---\n\n`;
+      const blob = new Blob([frontmatter + d.content], { type: 'text/markdown' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${d.date}-${slugify(d.title)}.md`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showStatus('Downloaded .md file.');
+    });
+
+    document.getElementById('btn-copy-json').addEventListener('click', () => {
+      const jsonStr = JSON.stringify(buildDraft(), null, 2);
+      const ta = document.createElement('textarea');
+      ta.value = jsonStr;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showStatus('Copied JSON entry.');
+      } catch (e) {
+        showStatus('Could not copy automatically.');
+      }
+      document.body.removeChild(ta);
+    });
+
+    window.addEventListener('load', renderArticles);
+  </script>
+</body>
+</html>
