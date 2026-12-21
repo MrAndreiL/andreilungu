@@ -678,8 +678,8 @@ html.dark-mode input[type="text"],
 body.dark-mode input[type="text"],
 html.dark-mode select,
 body.dark-mode select,
-html.dark-mode button.btn,
-body.dark-mode button.btn,
+html.dark-mode button.btn:not(.btn-primary),
+body.dark-mode button.btn:not(.btn-primary),
 html.dark-mode .mode-btn,
 body.dark-mode .mode-btn,
 html.dark-mode .zoom-btn,
@@ -693,8 +693,8 @@ body.dark-mode textarea#code-editor {
   background: var(--card-bg);
 }
 
-html.dark-mode button.btn:hover,
-body.dark-mode button.btn:hover,
+html.dark-mode button.btn:not(.btn-primary):hover,
+body.dark-mode button.btn:not(.btn-primary):hover,
 html.dark-mode .mode-btn:hover,
 body.dark-mode .mode-btn:hover,
 html.dark-mode .zoom-btn:hover,

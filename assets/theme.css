@@ -71,6 +71,8 @@ a:hover {
 }
 
 /* Base dark-mode contrast for primary buttons across pages */
+html.dark-mode button.btn.btn-primary,
+body.dark-mode button.btn.btn-primary,
 html.dark-mode button.btn-primary,
 body.dark-mode button.btn-primary {
   background: var(--link);
@@ -78,10 +80,13 @@ body.dark-mode button.btn-primary {
   color: #121212;
 }
 
+html.dark-mode button.btn.btn-primary:hover,
+body.dark-mode button.btn.btn-primary:hover,
 html.dark-mode button.btn-primary:hover,
 body.dark-mode button.btn-primary:hover {
   background: var(--link-hover);
   border-color: var(--link-hover);
+  color: #121212;
 }
 
 /* Shared Theme Toggle Switch */

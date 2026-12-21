@@ -497,7 +497,7 @@ html.dark-mode textarea,
 html.dark-mode .preview-pane,
 html.dark-mode .modal-sheet,
 html.dark-mode .modal-close,
-html.dark-mode button.btn,
+html.dark-mode button.btn:not(.btn-primary),
 html.dark-mode .tab-btn.active,
 body.dark-mode input[type="text"],
 body.dark-mode input[type="date"],
@@ -505,16 +505,16 @@ body.dark-mode textarea,
 body.dark-mode .preview-pane,
 body.dark-mode .modal-sheet,
 body.dark-mode .modal-close,
-body.dark-mode button.btn,
+body.dark-mode button.btn:not(.btn-primary),
 body.dark-mode .tab-btn.active {
   background: var(--card-bg);
   color: var(--text);
   border-color: var(--input-border);
 }
 
-html.dark-mode button.btn:hover,
+html.dark-mode button.btn:not(.btn-primary):hover,
 html.dark-mode .modal-close:hover,
-body.dark-mode button.btn:hover,
+body.dark-mode button.btn:not(.btn-primary):hover,
 body.dark-mode .modal-close:hover {
   background: var(--hover-bg);
   border-color: var(--hover-border);
