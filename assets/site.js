@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
               ${escapeHtml(article.title)}
             </button>
             <div class="article-meta-line">
-              ${tagText ? tagText : ''}${tagText && isLocal ? ' &middot; ' : ''}${isLocal ? 'Saved locally &middot; <button type="button" class="link-danger" data-delete-id="' + escapeHtml(article.id) + '">Delete</button>' : ''}
+              ${tagText ? tagText : ''}${tagText && isLocal ? ' &middot; ' : ''}${isLocal ? 'Saved locally &middot; <button type="button" class="link-danger" title="Remove this locally saved article from localStorage" data-delete-id="' + escapeHtml(article.id) + '">Delete</button>' : ''}
             </div>
           </div>
         </li>

@@ -362,8 +362,8 @@ textarea#ed-body {
 
 button.btn {
   font-family: var(--font-sans);
-  font-size: 0.85rem;
-  padding: 6px 13px;
+  font-size: 0.88rem;
+  padding: 8px 15px;
   border: 1px solid var(--input-border);
   background: var(--bg);
   color: var(--text);

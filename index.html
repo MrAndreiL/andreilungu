@@ -105,8 +105,8 @@
         <div class="editor-toolbar">
           <label class="form-label toolbar-label" for="ed-body">Body (Markdown)</label>
           <div class="tab-group" role="tablist" aria-label="Editor view">
-            <button type="button" class="tab-btn active" id="tab-write" role="tab" aria-selected="true">Write</button>
-            <button type="button" class="tab-btn" id="tab-preview" role="tab" aria-selected="false">Preview</button>
+            <button type="button" class="tab-btn active" id="tab-write" role="tab" aria-selected="true" title="Edit Markdown source">Write</button>
+            <button type="button" class="tab-btn" id="tab-preview" role="tab" aria-selected="false" title="Preview rendered Markdown">Preview</button>
           </div>
         </div>
         <textarea id="ed-body" placeholder="Write your article in Markdown..."></textarea>
@@ -114,9 +114,9 @@
       </div>
 
       <div class="btn-row">
-        <button type="button" id="btn-publish" class="btn btn-primary">Publish to this page (localStorage)</button>
-        <button type="button" id="btn-dl-md" class="btn">Download .md</button>
-        <button type="button" id="btn-copy-json" class="btn">Copy JSON</button>
+        <button type="button" id="btn-publish" class="btn btn-primary" title="Save this article in this browser only (localStorage)">Publish to this page (localStorage)</button>
+        <button type="button" id="btn-dl-md" class="btn" title="Download this draft as a Markdown (.md) file with YAML frontmatter">Download .md</button>
+        <button type="button" id="btn-copy-json" class="btn" title="Copy a JSON entry ready to paste into DEFAULT_ARTICLES in assets/site.js">Copy JSON</button>
         <span id="editor-status" class="status-msg" role="status"></span>
       </div>
     </section>

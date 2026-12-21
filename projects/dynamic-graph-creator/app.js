@@ -21,6 +21,7 @@ window.graphState = {
   pendingEdgeSource: null,
   activeWeight: 1,
   weightStep: 0.5,
+  zoom: 1,
   selectedNodeId: null,
   selectedEdgeIndex: null,
   activeCommunity: 0,
@@ -275,8 +276,21 @@ function syncGraphUI() {
   document.querySelectorAll('.comm-swatch').forEach(el => {
     el.classList.toggle('active', Number(el.dataset.comm) === s.activeCommunity);
   });
+
+  // Sync zoom readout
+  const zoomResetBtn = document.getElementById('btn-zoom-reset');
+  if (zoomResetBtn) {
+    zoomResetBtn.textContent = `${Math.round((s.zoom || 1) * 100)}%`;
+  }
 }
 window.syncGraphUI = syncGraphUI;
+
+function setZoom(nextZoom) {
+  const clamped = Math.max(0.4, Math.min(3.0, Math.round(nextZoom * 100) / 100));
+  window.graphState.zoom = clamped;
+  syncGraphUI();
+}
+window.setZoom = setZoom;
 
 function buildLegend() {
   const legend = document.getElementById('comm-legend');
@@ -424,6 +438,17 @@ document.addEventListener('DOMContentLoaded', () => {
     syncGraphUI();
   });
   document.getElementById('btn-delete-selected').addEventListener('click', deleteSelected);
+
+  // Zoom controls
+  document.getElementById('btn-zoom-in').addEventListener('click', () => {
+    setZoom((window.graphState.zoom || 1) + 0.15);
+  });
+  document.getElementById('btn-zoom-out').addEventListener('click', () => {
+    setZoom((window.graphState.zoom || 1) - 0.15);
+  });
+  document.getElementById('btn-zoom-reset').addEventListener('click', () => {
+    setZoom(1);
+  });
 
   // Toggle Code Editor Sidebar
   const mainEl = document.querySelector('main');

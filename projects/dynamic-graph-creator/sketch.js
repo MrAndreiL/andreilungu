@@ -26,6 +26,16 @@ window.createGraphSketch = function sketch(p) {
     return window.graphState.nodes.find(n => n.id === id);
   }
 
+  function screenToWorld(sx, sy) {
+    const z = window.graphState.zoom || 1;
+    const cx = p.width / 2;
+    const cy = p.height / 2;
+    return {
+      x: (sx - cx) / z + cx,
+      y: (sy - cy) / z + cy
+    };
+  }
+
   function distToSegment(px, py, x1, y1, x2, y2) {
     const l2 = (x2 - x1) ** 2 + (y2 - y1) ** 2;
     if (l2 === 0) return p.dist(px, py, x1, y1);
@@ -35,9 +45,10 @@ window.createGraphSketch = function sketch(p) {
   }
 
   function findHoveredNode() {
+    const m = screenToWorld(p.mouseX, p.mouseY);
     const nodes = window.graphState.nodes;
     for (let i = nodes.length - 1; i >= 0; i--) {
-      if (p.dist(p.mouseX, p.mouseY, nodes[i].x, nodes[i].y) <= 18) {
+      if (p.dist(m.x, m.y, nodes[i].x, nodes[i].y) <= 18) {
         return nodes[i];
       }
     }
@@ -46,14 +57,16 @@ window.createGraphSketch = function sketch(p) {
 
   function findHoveredEdgeIndex() {
     const s = window.graphState;
+    const m = screenToWorld(p.mouseX, p.mouseY);
+    const z = s.zoom || 1;
     let bestIdx = null;
-    let bestDist = 10;
+    let bestDist = 10 / Math.max(0.5, z);
     for (let i = 0; i < s.edges.length; i++) {
       const e = s.edges[i];
       const a = getNode(e.source);
       const b = getNode(e.target);
       if (!a || !b) continue;
-      const d = distToSegment(p.mouseX, p.mouseY, a.x, a.y, b.x, b.y);
+      const d = distToSegment(m.x, m.y, a.x, a.y, b.x, b.y);
       if (d < bestDist) {
         bestDist = d;
         bestIdx = i;
@@ -186,13 +199,21 @@ window.createGraphSketch = function sketch(p) {
     applyForces();
     updateHover();
 
+    const zoom = s.zoom || 1;
+    const wm = screenToWorld(p.mouseX, p.mouseY);
+
+    p.push();
+    p.translate(p.width / 2, p.height / 2);
+    p.scale(zoom);
+    p.translate(-p.width / 2, -p.height / 2);
+
     // Rubber-band preview line when adding an edge interactively
     if (mode === 'add-edge' && s.pendingEdgeSource !== null) {
       const src = getNode(s.pendingEdgeSource);
       if (src) {
         const targetNode = hoveredNodeId !== null && hoveredNodeId !== src.id ? getNode(hoveredNodeId) : null;
-        const tx = targetNode ? targetNode.x : p.mouseX;
-        const ty = targetNode ? targetNode.y : p.mouseY;
+        const tx = targetNode ? targetNode.x : wm.x;
+        const ty = targetNode ? targetNode.y : wm.y;
         p.push();
         p.stroke(palette.edgeSelected);
         p.strokeWeight(2);
@@ -284,6 +305,8 @@ window.createGraphSketch = function sketch(p) {
       p.textSize(12);
       p.text(n.id, n.x, n.y + 0.5);
     }
+
+    p.pop();
   };
 
   p.mousePressed = function () {
@@ -364,8 +387,9 @@ window.createGraphSketch = function sketch(p) {
 
   p.mouseDragged = function () {
     if (draggingNode) {
-      draggingNode.x = p.constrain(p.mouseX, 20, p.width - 20);
-      draggingNode.y = p.constrain(p.mouseY, 20, p.height - 20);
+      const m = screenToWorld(p.mouseX, p.mouseY);
+      draggingNode.x = p.constrain(m.x, 20, p.width - 20);
+      draggingNode.y = p.constrain(m.y, 20, p.height - 20);
       draggingNode.vx = 0;
       draggingNode.vy = 0;
     }
@@ -373,5 +397,14 @@ window.createGraphSketch = function sketch(p) {
 
   p.mouseReleased = function () {
     draggingNode = null;
+  };
+
+  p.mouseWheel = function (event) {
+    if (p.mouseX < 0 || p.mouseX > p.width || p.mouseY < 0 || p.mouseY > p.height) return;
+    if (window.setZoom) {
+      const step = event.deltaY < 0 ? 0.1 : -0.1;
+      window.setZoom((window.graphState.zoom || 1) + step);
+    }
+    return false;
   };
 };
