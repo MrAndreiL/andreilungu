@@ -112,8 +112,8 @@ main.editor-collapsed .editor-panel {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
-  padding: 9px 14px;
+  gap: 10px 14px;
+  padding: 11px 16px;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
 }
@@ -126,12 +126,12 @@ main.editor-collapsed .editor-panel {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 7px 10px;
+  gap: 8px 10px;
 }
 
 .strip-divider {
   width: 1px;
-  height: 20px;
+  height: 24px;
   background: var(--border);
   flex-shrink: 0;
 }
@@ -139,8 +139,8 @@ main.editor-collapsed .editor-panel {
 .inline-field {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 0.78rem;
+  gap: 6px;
+  font-size: 0.82rem;
   color: var(--muted);
   font-weight: 600;
   white-space: nowrap;
@@ -151,21 +151,24 @@ main.editor-collapsed .editor-panel {
   display: inline-flex;
   flex-wrap: wrap;
   border: 1px solid var(--border-strong);
-  border-radius: 2px;
+  border-radius: 5px;
   overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .mode-btn {
   font-family: var(--font-sans);
-  font-size: 0.85rem;
-  height: 34px;
-  padding: 0 12px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  height: 38px;
+  padding: 0 14px;
   border: none;
   border-right: 1px solid var(--border-strong);
   background: var(--bg);
   color: var(--text);
   cursor: pointer;
   white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease;
 }
 
 .mode-btn:last-child {
@@ -176,15 +179,31 @@ main.editor-collapsed .editor-panel {
   background: var(--hover-bg);
 }
 
+.mode-btn:active {
+  background: var(--active-bg);
+}
+
+.mode-btn:focus-visible,
+.zoom-btn:focus-visible,
+button.btn:focus-visible,
+.comm-swatch:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: -2px;
+  position: relative;
+  z-index: 1;
+}
+
 .mode-btn.active {
   background: var(--active-bg);
   color: var(--link);
   font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--link);
 }
 
 .mode-btn.mode-danger.active {
   background: var(--danger-bg);
   color: var(--danger);
+  box-shadow: inset 0 -2px 0 var(--danger);
 }
 
 /* Zoom Control Group */
@@ -192,23 +211,31 @@ main.editor-collapsed .editor-panel {
   display: inline-flex;
   align-items: center;
   border: 1px solid var(--border-strong);
-  border-radius: 2px;
+  border-radius: 5px;
   overflow: hidden;
   margin-left: auto;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .zoom-btn {
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  height: 34px;
-  min-width: 34px;
-  padding: 0 9px;
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1;
+  height: 40px;
+  min-width: 44px;
+  padding: 0 12px;
   border: none;
   border-right: 1px solid var(--border-strong);
   background: var(--bg);
   color: var(--text);
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   white-space: nowrap;
+  user-select: none;
+  transition: background-color 0.14s ease, color 0.14s ease;
 }
 
 .zoom-btn:last-child {
@@ -217,11 +244,19 @@ main.editor-collapsed .editor-panel {
 
 .zoom-btn:hover {
   background: var(--hover-bg);
+  color: var(--link);
+}
+
+.zoom-btn:active {
+  background: var(--active-bg);
 }
 
 .zoom-readout {
-  min-width: 56px;
-  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  min-width: 70px;
+  padding: 0 10px;
 }
 
 /* Inputs & Selects */
@@ -229,25 +264,25 @@ input[type="number"],
 input[type="text"],
 select {
   font-family: var(--font-sans);
-  font-size: 0.86rem;
-  padding: 4px 7px;
+  font-size: 0.88rem;
+  padding: 4px 8px;
   border: 1px solid var(--border-strong);
-  border-radius: 2px;
+  border-radius: 5px;
   background: var(--bg);
   color: var(--text);
-  height: 34px;
+  height: 38px;
 }
 
 input[type="number"] {
-  width: 62px;
+  width: 66px;
 }
 
 input.input-narrow {
-  width: 58px;
+  width: 62px;
 }
 
 select {
-  max-width: 148px;
+  max-width: 156px;
 }
 
 input:focus,
@@ -261,8 +296,8 @@ textarea:focus {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 34px;
-  font-size: 0.84rem;
+  height: 38px;
+  font-size: 0.86rem;
   color: var(--text);
   cursor: pointer;
   white-space: nowrap;
@@ -271,15 +306,23 @@ textarea:focus {
 /* Buttons */
 button.btn {
   font-family: var(--font-sans);
-  font-size: 0.86rem;
-  height: 34px;
-  padding: 0 13px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  height: 38px;
+  padding: 0 15px;
   border: 1px solid var(--border-strong);
   background: var(--bg);
   color: var(--text);
   cursor: pointer;
-  border-radius: 2px;
+  border-radius: 5px;
   white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+button.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 button.btn:hover {
@@ -320,14 +363,15 @@ button.btn-danger:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   border: 1px solid var(--border-strong);
-  border-radius: 2px;
+  border-radius: 5px;
   background: var(--bg);
   color: var(--text);
   cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.1s ease;
 }
 
 .comm-swatch:hover {
@@ -336,12 +380,12 @@ button.btn-danger:hover {
 
 .comm-swatch.active {
   border-color: var(--link);
-  box-shadow: 0 0 0 1px var(--link) inset;
+  box-shadow: 0 0 0 1.5px var(--link) inset;
 }
 
 .swatch-dot {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: #e6e6e6;
   border: 1px solid rgba(0, 0, 0, 0.25);

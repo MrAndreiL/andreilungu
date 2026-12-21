@@ -289,6 +289,9 @@ function setZoom(nextZoom) {
   const clamped = Math.max(0.4, Math.min(3.0, Math.round(nextZoom * 100) / 100));
   window.graphState.zoom = clamped;
   syncGraphUI();
+  if (currentP5Instance && typeof currentP5Instance.redraw === 'function') {
+    currentP5Instance.redraw();
+  }
 }
 window.setZoom = setZoom;
 
