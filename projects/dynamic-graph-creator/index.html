@@ -6,15 +6,15 @@
   <title>Dynamic Graph Creator &amp; Community Editor</title>
 
   <!-- Shared theme & page styles -->
-  <link rel="stylesheet" href="../../assets/theme.css?v=20261221c" />
-  <link rel="stylesheet" href="./style.css?v=20261221c" />
-  <script src="../../assets/theme.js?v=20261221c"></script>
+  <link rel="stylesheet" href="../../assets/theme.css?v=20261221d" />
+  <link rel="stylesheet" href="./style.css?v=20261221d" />
+  <script src="../../assets/theme.js?v=20261221d"></script>
 
   <!-- p5.js CDN & split application scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js" defer></script>
-  <script src="./io.js?v=20261221c" defer></script>
-  <script src="./sketch.js?v=20261221c" defer></script>
-  <script src="./app.js?v=20261221c" defer></script>
+  <script src="./io.js?v=20261221d" defer></script>
+  <script src="./sketch.js?v=20261221d" defer></script>
+  <script src="./app.js?v=20261221d" defer></script>
 </head>
 <body>
 
@@ -127,13 +127,7 @@
           <label class="inline-field" for="comm-select" title="Active community ID assigned when using Assign Comm">
             Comm
             <select id="comm-select">
-              <option value="0">0 — None</option>
-              <option value="1">1 — Slate Blue</option>
-              <option value="2">2 — Terracotta</option>
-              <option value="3">3 — Sage Green</option>
-              <option value="4">4 — Ochre</option>
-              <option value="5">5 — Muted Plum</option>
-              <option value="6">6 — Teal</option>
+              <!-- Populated by app.js from COMMUNITY_COLORS -->
             </select>
           </label>
           <div class="comm-legend" id="comm-legend" aria-label="Community color swatches"></div>
@@ -147,12 +141,23 @@
         </div>
       </div>
 
-      <!-- 4. Large Interactive p5.js Canvas -->
-      <div id="canvas-wrapper">
-        <div id="canvas-hint" class="canvas-hint" role="status" aria-live="polite">
-          Select / Drag: drag nodes to move, click node or edge to select.
+      <!-- 4. Large Interactive p5.js Canvas + Active Communities List -->
+      <div class="canvas-stage">
+        <div id="canvas-wrapper">
+          <div id="canvas-hint" class="canvas-hint" role="status" aria-live="polite">
+            Select / Drag: drag nodes to move, click node or edge to select.
+          </div>
+          <div id="canvas-container"></div>
         </div>
-        <div id="canvas-container"></div>
+
+        <aside class="comm-panel" aria-label="Current communities in graph">
+          <div class="comm-panel-header" title="Communities currently assigned in the graph; click a row to make it active">
+            Current Communities
+          </div>
+          <div id="current-communities" class="comm-list">
+            <!-- Populated by app.js -->
+          </div>
+        </aside>
       </div>
 
       <!-- 5. Panel Footer Stats Bar -->

@@ -2,14 +2,27 @@
    Shared Graph State (persists across p5.js code edits / reruns)
    ===================================================================== */
 const COMMUNITY_COLORS = {
-  0: { name: 'None',   fill: '#e6e6e6', stroke: '#333333' },
-  1: { name: 'Comm 1', fill: '#4e79a7', stroke: '#2c4a6b' },
-  2: { name: 'Comm 2', fill: '#c85a48', stroke: '#7e3326' },
-  3: { name: 'Comm 3', fill: '#59a14f', stroke: '#36652f' },
-  4: { name: 'Comm 4', fill: '#d4a037', stroke: '#87631b' },
-  5: { name: 'Comm 5', fill: '#8c6bb1', stroke: '#553d70' },
-  6: { name: 'Comm 6', fill: '#4b9aa0', stroke: '#295e62' }
+  0:  { name: 'None',          fill: '#e6e6e6', stroke: '#333333' },
+  1:  { name: 'Slate Blue',    fill: '#4e79a7', stroke: '#2c4a6b' },
+  2:  { name: 'Terracotta',    fill: '#c85a48', stroke: '#7e3326' },
+  3:  { name: 'Sage Green',    fill: '#59a14f', stroke: '#36652f' },
+  4:  { name: 'Ochre',         fill: '#c9962b', stroke: '#7f5c14' },
+  5:  { name: 'Muted Plum',    fill: '#8c6bb1', stroke: '#553d70' },
+  6:  { name: 'Teal',          fill: '#3d8c92', stroke: '#20565a' },
+  7:  { name: 'Dusty Rose',    fill: '#b55d7c', stroke: '#75354c' },
+  8:  { name: 'Steel Indigo',  fill: '#4c5c96', stroke: '#2c375f' },
+  9:  { name: 'Olive Moss',    fill: '#76893b', stroke: '#4b5823' },
+  10: { name: 'Burnt Sienna',  fill: '#a96236', stroke: '#6c3b1e' },
+  11: { name: 'Slate Cyan',    fill: '#3f7ea3', stroke: '#234d66' },
+  12: { name: 'Warm Charcoal', fill: '#6d6875', stroke: '#433f49' }
 };
+
+function getCommunityInfo(cid) {
+  if (COMMUNITY_COLORS[cid]) return COMMUNITY_COLORS[cid];
+  const paletteIds = Object.keys(COMMUNITY_COLORS).map(Number).filter(id => id > 0);
+  const fallbackKey = paletteIds[(Math.abs(cid) - 1) % paletteIds.length];
+  return { name: `Community ${cid}`, fill: COMMUNITY_COLORS[fallbackKey].fill, stroke: COMMUNITY_COLORS[fallbackKey].stroke };
+}
 
 window.graphState = {
   nodes: [],            // { id, x, y, vx, vy, community }
@@ -219,7 +232,7 @@ function getModeHint() {
     case 'dec-weight':
       return `Decrease Weight (−${formatNum(s.weightStep)}): click any edge.`;
     case 'assign-comm': {
-      const info = COMMUNITY_COLORS[s.activeCommunity] || COMMUNITY_COLORS[0];
+      const info = getCommunityInfo(s.activeCommunity);
       return `Assign Community (${s.activeCommunity}: ${info.name}): click any node.`;
     }
     case 'remove':
@@ -277,6 +290,9 @@ function syncGraphUI() {
     el.classList.toggle('active', Number(el.dataset.comm) === s.activeCommunity);
   });
 
+  // Render vertical list of communities currently present in the graph
+  renderCurrentCommunities();
+
   // Sync zoom readout
   const zoomResetBtn = document.getElementById('btn-zoom-reset');
   if (zoomResetBtn) {
@@ -284,6 +300,58 @@ function syncGraphUI() {
   }
 }
 window.syncGraphUI = syncGraphUI;
+
+function renderCurrentCommunities() {
+  const listEl = document.getElementById('current-communities');
+  if (!listEl) return;
+  const s = window.graphState;
+
+  if (s.nodes.length === 0) {
+    listEl.innerHTML = '<p class="comm-empty">No nodes yet.</p>';
+    return;
+  }
+
+  const groups = new Map();
+  for (const n of s.nodes) {
+    const cid = n.community || 0;
+    if (!groups.has(cid)) groups.set(cid, []);
+    groups.get(cid).push(n.id);
+  }
+
+  const sortedIds = Array.from(groups.keys()).sort((a, b) => a - b);
+  listEl.innerHTML = sortedIds.map(cid => {
+    const members = groups.get(cid).sort((a, b) => a - b);
+    const info = getCommunityInfo(cid);
+    const isActive = cid === s.activeCommunity;
+    const dotStyle = cid === 0 ? '' : ` style="background:${info.fill}"`;
+    const memberText = members.length <= 8
+      ? `Nodes: ${members.join(', ')}`
+      : `Nodes: ${members.slice(0, 7).join(', ')}…`;
+    const fullTitle = `Community ${cid} (${info.name}) — ${members.length} node${members.length === 1 ? '' : 's'}: ${members.join(', ')}. Click to select.`;
+    return `
+      <button type="button" class="comm-row${isActive ? ' active' : ''}" data-active-comm="${cid}" title="${fullTitle}">
+        <span class="swatch-dot"${dotStyle}></span>
+        <span class="comm-row-info">
+          <span class="comm-row-title">C${cid} &middot; ${info.name}</span>
+          <span class="comm-row-meta">${memberText}</span>
+        </span>
+        <span class="comm-row-count">${members.length}</span>
+      </button>
+    `;
+  }).join('');
+
+  listEl.querySelectorAll('[data-active-comm]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cid = Number(btn.dataset.activeComm);
+      window.graphState.activeCommunity = cid;
+      const sel = document.getElementById('comm-select');
+      if (sel && COMMUNITY_COLORS[cid]) {
+        sel.value = String(cid);
+      }
+      syncGraphUI();
+    });
+  });
+}
 
 function setZoom(nextZoom) {
   const clamped = Math.max(0.4, Math.min(3.0, Math.round(nextZoom * 100) / 100));
@@ -296,6 +364,14 @@ function setZoom(nextZoom) {
 window.setZoom = setZoom;
 
 function buildLegend() {
+  const select = document.getElementById('comm-select');
+  if (select) {
+    select.innerHTML = Object.entries(COMMUNITY_COLORS).map(([id, info]) =>
+      `<option value="${id}">${id} — ${info.name}</option>`
+    ).join('');
+    select.value = String(window.graphState.activeCommunity);
+  }
+
   const legend = document.getElementById('comm-legend');
   legend.innerHTML = Object.entries(COMMUNITY_COLORS).map(([id, info]) => `
     <button type="button" class="comm-swatch" data-comm="${id}" title="${id}: ${info.name}" aria-label="Select community ${id}: ${info.name}">
