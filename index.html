@@ -12,40 +12,35 @@
   <style>
     :root {
       --bg: #ffffff;
-      --text: #1a1a1a;
-      --muted: #666666;
+      --text: #222222;
+      --muted: #555555;
       --border: #e5e5e5;
-      --link: #0044cc;
+      --link: #1a4d8f;
+      --link-hover: #0f3261;
       --card-bg: #f8f9fa;
+      --code-bg: #f5f5f5;
+      --input-border: #d0d0d0;
+      --sep: #cccccc;
+      --danger: #9e2a2b;
+      --status: #215732;
+      --font-serif: Georgia, "Source Serif 4", "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
-    
+
     body.dark-mode {
       --bg: #121212;
       --text: #e6e6e6;
       --muted: #a0a0a0;
       --border: #2e2e2e;
       --link: #6ea8fe;
+      --link-hover: #9ec5fe;
       --card-bg: #1e1e1e;
-    }
-    
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-    
-    a { color: var(--link); }
-    
-    :root {
-      --bg: #ffffff;
-      --text: #222222;
-      --muted: #555555;
-      --border: #e5e5e5;
-      --link: #1a4d8f;
-      --link-hover: #0f3261;
-      --font-serif: Georgia, "Source Serif 4", "Times New Roman", serif;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --code-bg: #1e1e1e;
+      --input-border: #444444;
+      --sep: #555555;
+      --danger: #f28b82;
+      --status: #6ee7b7;
     }
 
     * {
@@ -65,6 +60,7 @@
       font-size: 16px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     a {
@@ -84,7 +80,6 @@
     }
 
     /* Header / Navigation */
-    
     header {
       border-bottom: 1px solid var(--border);
       background: var(--bg);
@@ -209,7 +204,7 @@
     }
 
     .sep {
-      color: #cccccc;
+      color: var(--sep);
     }
 
     /* Articles list */
@@ -269,7 +264,7 @@
       background: none;
       border: none;
       padding: 0;
-      color: #9e2a2b;
+      color: var(--danger);
       font-size: 0.82rem;
       cursor: pointer;
       font-family: var(--font-sans);
@@ -315,8 +310,8 @@
       font-family: var(--font-sans);
       font-size: 0.92rem;
       padding: 8px 10px;
-      border: 1px solid #d0d0d0;
-      background: #ffffff;
+      border: 1px solid var(--input-border);
+      background: var(--bg);
       color: var(--text);
       border-radius: 2px;
     }
@@ -344,7 +339,7 @@
 
     .tab-group {
       display: inline-flex;
-      border: 1px solid #d0d0d0;
+      border: 1px solid var(--input-border);
       border-radius: 2px;
       overflow: hidden;
     }
@@ -354,27 +349,27 @@
       font-size: 0.82rem;
       padding: 4px 12px;
       border: none;
-      background: #f7f7f7;
+      background: var(--code-bg);
       color: var(--muted);
       cursor: pointer;
     }
 
     .tab-btn + .tab-btn {
-      border-left: 1px solid #d0d0d0;
+      border-left: 1px solid var(--input-border);
     }
 
     .tab-btn.active {
-      background: #ffffff;
+      background: var(--bg);
       color: var(--text);
       font-weight: 600;
     }
 
     .preview-pane {
-      border: 1px solid #d0d0d0;
+      border: 1px solid var(--input-border);
       border-radius: 2px;
       padding: 14px 16px;
       min-height: 240px;
-      background: #ffffff;
+      background: var(--bg);
       display: none;
     }
 
@@ -390,16 +385,16 @@
       font-family: var(--font-sans);
       font-size: 0.85rem;
       padding: 6px 13px;
-      border: 1px solid #cccccc;
-      background: #ffffff;
+      border: 1px solid var(--input-border);
+      background: var(--bg);
       color: var(--text);
       cursor: pointer;
       border-radius: 2px;
     }
 
     button.btn:hover {
-      background: #f5f5f5;
-      border-color: #999999;
+      background: var(--card-bg);
+      border-color: var(--muted);
     }
 
     button.btn-primary {
@@ -415,7 +410,7 @@
 
     .status-msg {
       font-size: 0.85rem;
-      color: #215732;
+      color: var(--status);
       margin-left: 6px;
     }
 
@@ -432,11 +427,11 @@
     .prose code {
       font-family: var(--font-mono);
       font-size: 0.85em;
-      background: #f5f5f5;
+      background: var(--code-bg);
       padding: 1px 4px;
     }
     .prose pre {
-      background: #f5f5f5;
+      background: var(--code-bg);
       border: 1px solid var(--border);
       padding: 12px;
       overflow-x: auto;
@@ -449,7 +444,7 @@
     .prose blockquote {
       margin: 0 0 1em 0;
       padding: 4px 14px;
-      border-left: 3px solid #d0d0d0;
+      border-left: 3px solid var(--input-border);
       color: var(--muted);
     }
 
@@ -457,7 +452,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.4);
+      background: rgba(0, 0, 0, 0.55);
       display: none;
       align-items: flex-start;
       justify-content: center;
@@ -471,10 +466,10 @@
     }
 
     .modal-sheet {
-      background: #ffffff;
+      background: var(--bg);
       width: 100%;
       max-width: 720px;
-      border: 1px solid #d0d0d0;
+      border: 1px solid var(--input-border);
       padding: 32px 36px;
       position: relative;
       margin-bottom: 40px;
@@ -484,8 +479,8 @@
       position: absolute;
       top: 18px;
       right: 18px;
-      background: #ffffff;
-      border: 1px solid #cccccc;
+      background: var(--bg);
+      border: 1px solid var(--input-border);
       color: var(--muted);
       font-size: 0.84rem;
       padding: 4px 10px;
@@ -495,7 +490,41 @@
 
     .modal-close:hover {
       color: var(--text);
-      border-color: #999999;
+      border-color: var(--muted);
+    }
+
+    /* Dark Mode Overrides */
+    body.dark-mode input[type="text"],
+    body.dark-mode input[type="date"],
+    body.dark-mode textarea,
+    body.dark-mode .preview-pane,
+    body.dark-mode .modal-sheet,
+    body.dark-mode .modal-close,
+    body.dark-mode button.btn,
+    body.dark-mode .tab-btn.active {
+      background: var(--card-bg);
+      color: var(--text);
+      border-color: var(--input-border);
+    }
+
+    body.dark-mode .tab-btn,
+    body.dark-mode .prose code,
+    body.dark-mode .prose pre {
+      background: var(--code-bg);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    body.dark-mode button.btn:hover,
+    body.dark-mode .modal-close:hover {
+      background: #2a2a2a;
+      border-color: #666666;
+    }
+
+    body.dark-mode button.btn-primary {
+      background: var(--link);
+      border-color: var(--link);
+      color: #121212;
     }
 
     /* Footer */
@@ -535,7 +564,7 @@
         <a href="#write">Write</a>
         <a href="#projects">Projects</a>
         <button id="theme-toggle" type="button" style="background:none; border:1px solid var(--border); color:var(--text); padding:4px 10px; border-radius:4px; cursor:pointer; font-size:0.85rem;">
-            Dark mode
+          Dark mode
         </button>
       </nav>
     </div>
@@ -856,15 +885,15 @@
 
     window.addEventListener('load', renderArticles);
   </script>
-    <script>
+  <script>
     const toggleBtn = document.getElementById('theme-toggle');
-  
+
     // Apply saved preference on page load
     if (localStorage.getItem('theme') === 'dark') {
       document.body.classList.add('dark-mode');
       toggleBtn.textContent = 'Light mode';
     }
-  
+
     toggleBtn.addEventListener('click', () => {
       const isDark = document.body.classList.toggle('dark-mode');
       toggleBtn.textContent = isDark ? 'Light mode' : 'Dark mode';
