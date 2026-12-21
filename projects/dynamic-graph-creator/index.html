@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Graph Creator &amp; Community Editor</title>
+
+  <!-- p5.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --text: #222222;
+      --muted: #555555;
+      --border: #e2e2e2;
+      --border-strong: #cccccc;
+      --link: #1a4d8f;
+      --link-hover: #0f3261;
+      --font-serif: Georgia, "Source Serif 4", "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      padding: 16px 24px;
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .back-link:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin: 0 0 4px 0;
+      color: var(--text);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Main Split Layout */
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 24px 40px 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.9fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 0 0 10px 0;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Form Controls */
+    .controls-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: flex-end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      padding: 5px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      background: #ffffff;
+      color: var(--text);
+      height: 30px;
+    }
+
+    input[type="number"] {
+      width: 72px;
+    }
+
+    select {
+      min-width: 76px;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--link);
+    }
+
+    .checkbox-field {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      font-size: 0.85rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    button.btn {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      height: 30px;
+      padding: 0 11px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    button.btn:hover {
+      background: #f4f4f4;
+      border-color: #999999;
+    }
+
+    button.btn-primary {
+      background: var(--link);
+      border-color: var(--link);
+      color: #ffffff;
+    }
+
+    button.btn-primary:hover {
+      background: var(--link-hover);
+      border-color: var(--link-hover);
+    }
+
+    button.btn-danger {
+      color: #9e2a2b;
+      border-color: #d9b5b5;
+    }
+
+    button.btn-danger:hover {
+      background: #fdf2f2;
+      border-color: #9e2a2b;
+    }
+
+    button.btn-active {
+      background: #e9f0f8;
+      border-color: var(--link);
+      color: var(--link);
+      font-weight: 600;
+    }
+
+    /* Canvas Container */
+    #canvas-wrapper {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      position: relative;
+      width: 100%;
+      height: 460px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    #canvas-container {
+      width: 100%;
+      height: 100%;
+    }
+
+    #canvas-container canvas {
+      display: block;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 16px;
+    }
+
+    .stats-bar strong {
+      color: var(--text);
+    }
+
+    /* Operations Toolbar Groups */
+    .op-group {
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .op-group:first-of-type {
+      border-top: none;
+      padding-top: 2px;
+    }
+
+    .op-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .comm-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .comm-swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      padding: 2px 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .comm-swatch.active {
+      border-color: #222;
+      font-weight: 600;
+    }
+
+    .swatch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.25);
+      display: inline-block;
+    }
+
+    /* Right Column: Code Editor */
+    .editor-panel {
+      position: sticky;
+      top: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    textarea#code-editor {
+      width: 100%;
+      height: 620px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 12px;
+      border: 1px solid var(--border-strong);
+      background: #fafafa;
+      color: #1f2328;
+      resize: vertical;
+      tab-size: 2;
+      white-space: pre;
+      overflow-wrap: normal;
+      overflow-x: auto;
+    }
+
+    .editor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .status-inline {
+      font-size: 0.8rem;
+      color: #215732;
+      margin-left: 4px;
+    }
+
+    .error-box {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 10px;
+      border: 1px solid #d9b5b5;
+      background: #fdf2f2;
+      color: #9e2a2b;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      white-space: pre-wrap;
+    }
+
+    .hint-text {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    @media (max-width: 980px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      .editor-panel {
+        position: static;
+      }
+      textarea#code-editor {
+        height: 420px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <a href="../../" class="back-link">&larr; Back to Projects</a>
+      <h1>Dynamic Graph Creator</h1>
+      <p class="subtitle">
+        Interactive p5.js sandbox for constructing dynamic graphs, assigning communities, and editing topology and edge weights.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT COLUMN: Parameters + Canvas + Operations -->
+    <section aria-label="Graph workspace">
+
+      <!-- 1. Graph Generation Parameters -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>Graph Parameters</span>
+        </div>
+        <div class="controls-grid">
+          <div class="field">
+            <label for="param-n">Nodes (N)</label>
+            <input type="number" id="param-n" min="1" max="50" value="10" />
+          </div>
+          <div class="field">
+            <label for="param-p">Edge Prob. (p)</label>
+            <input type="number" id="param-p" min="0" max="1" step="0.05" value="0.25" />
+          </div>
+          <div class="field">
+            <label for="param-wmin">Min Weight</label>
+            <input type="number" id="param-wmin" min="0.1" step="0.5" value="1" />
+          </div>
+          <div class="field">
+            <label for="param-wmax">Max Weight</label>
+            <input type="number" id="param-wmax" min="0.1" step="0.5" value="5" />
+          </div>
+          <label class="checkbox-field" for="param-random-w">
+            <input type="checkbox" id="param-random-w" checked />
+            Random weights
+          </label>
+          <label class="checkbox-field" for="param-directed">
+            <input type="checkbox" id="param-directed" />
+            Directed
+          </label>
+          <button type="button" id="btn-generate" class="btn btn-primary">Generate Graph</button>
+          <button type="button" id="btn-clear" class="btn btn-danger">Clear Graph</button>
+        </div>
+      </div>
+
+      <!-- 2. Interactive p5.js Canvas -->
+      <div id="canvas-wrapper">
+        <div id="canvas-container"></div>
+      </div>
+
+      <!-- Live Graph Stats Bar -->
+      <div class="stats-bar" id="stats-bar">
+        <span>|V|: <strong id="stat-v">0</strong></span>
+        <span>|E|: <strong id="stat-e">0</strong></span>
+        <span>Communities: <strong id="stat-c">0</strong></span>
+        <span>Density: <strong id="stat-d">0.000</strong></span>
+        <span>Selected: <strong id="stat-sel">None</strong></span>
+      </div>
+
+      <!-- 3. Dynamic Graph Operations Toolbar -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>Dynamic Operations</span>
+        </div>
+
+        <!-- Community Assignment -->
+        <div class="op-group">
+          <div class="op-label">Community Assignment</div>
+          <div class="controls-grid">
+            <div class="field">
+              <label for="comm-select">Community ID</label>
+              <select id="comm-select">
+                <option value="0">0 — None (Unassigned)</option>
+                <option value="1">1 — Slate Blue</option>
+                <option value="2">2 — Terracotta</option>
+                <option value="3">3 — Sage Green</option>
+                <option value="4">4 — Ochre</option>
+                <option value="5">5 — Muted Plum</option>
+                <option value="6">6 — Teal</option>
+              </select>
+            </div>
+            <button type="button" id="btn-assign-comm" class="btn">Assign to Selected Node</button>
+            <button type="button" id="btn-paint-mode" class="btn">Assign Mode: Off</button>
+            <button type="button" id="btn-reset-comm" class="btn">Reset All Communities</button>
+          </div>
+          <div class="comm-legend" id="comm-legend"></div>
+        </div>
+
+        <!-- Add / Remove Nodes -->
+        <div class="op-group">
+          <div class="op-label">Nodes</div>
+          <div class="controls-grid">
+            <button type="button" id="btn-add-node" class="btn">Add Node</button>
+            <button type="button" id="btn-remove-node" class="btn btn-danger">Remove Selected Node</button>
+            <label class="checkbox-field" for="toggle-physics">
+              <input type="checkbox" id="toggle-physics" checked />
+              Force layout
+            </label>
+          </div>
+        </div>
+
+        <!-- Add / Remove Edges & Weights -->
+        <div class="op-group">
+          <div class="op-label">Edges &amp; Weights</div>
+          <div class="controls-grid">
+            <div class="field">
+              <label for="edge-src">Source</label>
+              <select id="edge-src"></select>
+            </div>
+            <div class="field">
+              <label for="edge-dst">Target</label>
+              <select id="edge-dst"></select>
+            </div>
+            <div class="field">
+              <label for="edge-weight">Weight</label>
+              <input type="number" id="edge-weight" step="0.5" min="0.1" value="1" />
+            </div>
+            <button type="button" id="btn-add-edge" class="btn">Add / Update Edge</button>
+            <button type="button" id="btn-remove-edge" class="btn btn-danger">Remove Edge</button>
+          </div>
+          <div class="controls-grid" style="margin-top: 10px;">
+            <div class="field">
+              <label for="weight-step">Step</label>
+              <input type="number" id="weight-step" step="0.5" min="0.1" value="0.5" />
+            </div>
+            <button type="button" id="btn-w-inc" class="btn">+ Weight</button>
+            <button type="button" id="btn-w-dec" class="btn">&minus; Weight</button>
+            <span class="muted" style="font-size: 0.78rem;">Applies to selected edge, or Source &rarr; Target if none selected.</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT COLUMN: Live p5.js Code Editor -->
+    <aside class="panel editor-panel" aria-label="Live p5.js Code Editor">
+      <div class="panel-title">
+        <span>Live p5.js Code Editor</span>
+      </div>
+      <textarea id="code-editor" spellcheck="false" aria-label="Editable p5.js sketch code"></textarea>
+      <div class="editor-actions">
+        <button type="button" id="btn-run-code" class="btn btn-primary">Run Code</button>
+        <button type="button" id="btn-reset-code" class="btn">Reset Code</button>
+        <button type="button" id="btn-copy-code" class="btn">Copy Code</button>
+        <span id="editor-status" class="status-inline" role="status"></span>
+      </div>
+      <div id="code-error" class="error-box" role="alert"></div>
+      <p class="hint-text">
+        The sketch reads and mutates <code>window.graphState</code> directly. Editing and clicking
+        <strong>Run Code</strong> reloads the canvas while preserving your current graph.
+      </p>
+    </aside>
+  </main>
+
+  <script>
+    /* =====================================================================
+       Shared Graph State (persists across p5.js code edits / reruns)
+       ===================================================================== */
+    const COMMUNITY_COLORS = {
+      0: { name: 'None',       fill: '#e6e6e6', stroke: '#333333' },
+      1: { name: 'Comm 1',     fill: '#4e79a7', stroke: '#2c4a6b' },
+      2: { name: 'Comm 2',     fill: '#c85a48', stroke: '#7e3326' },
+      3: { name: 'Comm 3',     fill: '#59a14f', stroke: '#36652f' },
+      4: { name: 'Comm 4',     fill: '#d4a037', stroke: '#87631b' },
+      5: { name: 'Comm 5',     fill: '#8c6bb1', stroke: '#553d70' },
+      6: { name: 'Comm 6',     fill: '#4b9aa0', stroke: '#295e62' }
+    };
+
+    window.graphState = {
+      nodes: [],       // { id, x, y, vx, vy, community }
+      edges: [],       // { source, target, weight }
+      nextNodeId: 0,
+      directed: false,
+      physics: true,
+      selectedNodeId: null,
+      selectedEdgeIndex: null,
+      assignMode: false,
+      activeCommunity: 0,
+      communityColors: COMMUNITY_COLORS
+    };
+
+    let currentP5Instance = null;
+
+    /* Default p5.js sketch code shown in the live editor */
+    const DEFAULT_SKETCH_CODE = `// Editable p5.js instance-mode sketch
+// Reads shared state from window.graphState (nodes, edges, directed, etc.)
+// Edit drawing, colors, or force-layout logic below and click "Run Code".
+
+return function sketch(p) {
+  let draggingNode = null;
+  let dragMoved = false;
+
+  p.setup = function () {
+    const container = document.getElementById('canvas-container');
+    const w = container.clientWidth || 700;
+    const h = container.clientHeight || 460;
+    p.createCanvas(w, h);
+    p.textFont('system-ui, -apple-system, sans-serif');
+  };
+
+  p.windowResized = function () {
+    const container = document.getElementById('canvas-container');
+    if (container && container.clientWidth > 0) {
+      p.resizeCanvas(container.clientWidth, container.clientHeight || 460);
+    }
+  };
+
+  function getNode(id) {
+    return window.graphState.nodes.find(n => n.id === id);
+  }
+
+  function applyForces() {
+    const s = window.graphState;
+    if (!s.physics) return;
+    const nodes = s.nodes;
+    const edges = s.edges;
+    const repulsion = 2600;
+    const springLen = 115;
+    const springK = 0.025;
+    const gravity = 0.015;
+    const damping = 0.82;
+    const cx = p.width / 2;
+    const cy = p.height / 2;
+
+    // Pairwise node repulsion
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i], b = nodes[j];
+        let dx = b.x - a.x;
+        let dy = b.y - a.y;
+        let d2 = dx * dx + dy * dy + 0.01;
+        let d = Math.sqrt(d2);
+        let f = repulsion / d2;
+        let fx = (dx / d) * f;
+        let fy = (dy / d) * f;
+        a.vx -= fx; a.vy -= fy;
+        b.vx += fx; b.vy += fy;
+      }
+    }
+
+    // Edge springs
+    for (let e of edges) {
+      const a = getNode(e.source);
+      const b = getNode(e.target);
+      if (!a || !b) continue;
+      let dx = b.x - a.x;
+      let dy = b.y - a.y;
+      let d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+      let f = (d - springLen) * springK;
+      let fx = (dx / d) * f;
+      let fy = (dy / d) * f;
+      a.vx += fx; a.vy += fy;
+      b.vx -= fx; b.vy -= fy;
+    }
+
+    // Centering gravity + integration
+    const pad = 28;
+    for (let n of nodes) {
+      if (n === draggingNode) {
+        n.vx = 0; n.vy = 0;
+        continue;
+      }
+      n.vx = (n.vx + (cx - n.x) * gravity) * damping;
+      n.vy = (n.vy + (cy - n.y) * gravity) * damping;
+      n.x = p.constrain(n.x + n.vx, pad, p.width - pad);
+      n.y = p.constrain(n.y + n.vy, pad, p.height - pad);
+    }
+  }
+
+  function drawArrow(x1, y1, x2, y2, rOffset) {
+    const angle = Math.atan2(y2 - y1, x2 - x1);
+    const tipX = x2 - Math.cos(angle) * rOffset;
+    const tipY = y2 - Math.sin(angle) * rOffset;
+    const size = 8;
+    p.push();
+    p.translate(tipX, tipY);
+    p.rotate(angle);
+    p.noStroke();
+    p.triangle(0, 0, -size, -size * 0.48, -size, size * 0.48);
+    p.pop();
+  }
+
+  p.draw = function () {
+    const s = window.graphState;
+    p.background(255);
+    applyForces();
+
+    // Draw edges
+    for (let i = 0; i < s.edges.length; i++) {
+      const e = s.edges[i];
+      const a = getNode(e.source);
+      const b = getNode(e.target);
+      if (!a || !b) continue;
+
+      const isSelected = (s.selectedEdgeIndex === i);
+      const sw = p.constrain(1 + e.weight * 0.45, 1, 5.5);
+      p.stroke(isSelected ? '#1a4d8f' : '#999999');
+      p.strokeWeight(isSelected ? sw + 1.2 : sw);
+      p.line(a.x, a.y, b.x, b.y);
+
+      if (s.directed) {
+        p.fill(isSelected ? '#1a4d8f' : '#666666');
+        drawArrow(a.x, a.y, b.x, b.y, 19);
+      }
+
+      // Edge weight label near midpoint
+      const mx = (a.x + b.x) / 2;
+      const my = (a.y + b.y) / 2;
+      const label = Number(e.weight).toFixed(1).replace(/\\.0$/, '');
+      p.noStroke();
+      p.fill(255, 255, 255, 230);
+      p.rectMode(p.CENTER);
+      p.rect(mx, my, label.length * 7 + 8, 15, 2);
+      p.fill(isSelected ? '#1a4d8f' : '#444444');
+      p.textAlign(p.CENTER, p.CENTER);
+      p.textSize(11);
+      p.text(label, mx, my);
+    }
+
+    // Draw nodes
+    const r = 16;
+    for (let n of s.nodes) {
+      const comm = s.communityColors[n.community] || s.communityColors[0];
+      const isSelected = (s.selectedNodeId === n.id);
+
+      if (isSelected) {
+        p.noFill();
+        p.stroke('#1a4d8f');
+        p.strokeWeight(2.5);
+        p.circle(n.x, n.y, r * 2 + 10);
+      }
+
+      p.fill(comm.fill);
+      p.stroke(isSelected ? '#1a4d8f' : comm.stroke);
+      p.strokeWeight(isSelected ? 2 : 1.5);
+      p.circle(n.x, n.y, r * 2);
+
+      // Contrast text color
+      p.noStroke();
+      p.fill(n.community === 0 ? '#222222' : '#ffffff');
+      p.textAlign(p.CENTER, p.CENTER);
+      p.textSize(12);
+      p.text(n.id, n.x, n.y + 0.5);
+    }
+  };
+
+  function distToSegment(px, py, x1, y1, x2, y2) {
+    const l2 = (x2 - x1) ** 2 + (y2 - y1) ** 2;
+    if (l2 === 0) return p.dist(px, py, x1, y1);
+    let t = ((px - x1) * (x2 - x1) + (py - y1) * (y2 - y1)) / l2;
+    t = Math.max(0, Math.min(1, t));
+    return p.dist(px, py, x1 + t * (x2 - x1), y1 + t * (y2 - y1));
+  }
+
+  p.mousePressed = function () {
+    if (p.mouseX < 0 || p.mouseX > p.width || p.mouseY < 0 || p.mouseY > p.height) return;
+    const s = window.graphState;
+    dragMoved = false;
+
+    // Check nodes first
+    for (let i = s.nodes.length - 1; i >= 0; i--) {
+      const n = s.nodes[i];
+      if (p.dist(p.mouseX, p.mouseY, n.x, n.y) <= 18) {
+        draggingNode = n;
+        s.selectedNodeId = n.id;
+        s.selectedEdgeIndex = null;
+        if (s.assignMode) {
+          n.community = s.activeCommunity;
+        }
+        if (window.syncGraphUI) window.syncGraphUI();
+        return;
+      }
+    }
+
+    // Check edges
+    let bestIdx = null;
+    let bestDist = 9;
+    for (let i = 0; i < s.edges.length; i++) {
+      const e = s.edges[i];
+      const a = getNode(e.source);
+      const b = getNode(e.target);
+      if (!a || !b) continue;
+      const d = distToSegment(p.mouseX, p.mouseY, a.x, a.y, b.x, b.y);
+      if (d < bestDist) {
+        bestDist = d;
+        bestIdx = i;
+      }
+    }
+
+    s.selectedNodeId = null;
+    s.selectedEdgeIndex = bestIdx;
+    if (window.syncGraphUI) window.syncGraphUI();
+  };
+
+  p.mouseDragged = function () {
+    if (draggingNode) {
+      draggingNode.x = p.constrain(p.mouseX, 20, p.width - 20);
+      draggingNode.y = p.constrain(p.mouseY, 20, p.height - 20);
+      draggingNode.vx = 0;
+      draggingNode.vy = 0;
+      dragMoved = true;
+    }
+  };
+
+  p.mouseReleased = function () {
+    draggingNode = null;
+  };
+};`;
+
+    /* =====================================================================
+       Graph Generation & Manipulation Helpers
+       ===================================================================== */
+    function generateGraph() {
+      const nInput = parseInt(document.getElementById('param-n').value, 10);
+      const n = Math.max(1, Math.min(50, isNaN(nInput) ? 10 : nInput));
+      const pVal = Math.max(0, Math.min(1, parseFloat(document.getElementById('param-p').value) || 0));
+      const wMin = parseFloat(document.getElementById('param-wmin').value) || 1;
+      const wMax = Math.max(wMin, parseFloat(document.getElementById('param-wmax').value) || wMin);
+      const randomW = document.getElementById('param-random-w').checked;
+      const directed = document.getElementById('param-directed').checked;
+
+      const container = document.getElementById('canvas-container');
+      const w = container.clientWidth || 700;
+      const h = container.clientHeight || 460;
+      const cx = w / 2, cy = h / 2;
+      const radius = Math.min(w, h) * 0.34;
+
+      const nodes = [];
+      for (let i = 0; i < n; i++) {
+        const angle = (2 * Math.PI * i) / n;
+        nodes.push({
+          id: i,
+          x: cx + Math.cos(angle) * radius + (Math.random() - 0.5) * 16,
+          y: cy + Math.sin(angle) * radius + (Math.random() - 0.5) * 16,
+          vx: 0,
+          vy: 0,
+          community: 0 // Default: unassigned
+        });
+      }
+
+      const edges = [];
+      for (let i = 0; i < n; i++) {
+        const startJ = directed ? 0 : i + 1;
+        for (let j = startJ; j < n; j++) {
+          if (i === j) continue;
+          if (Math.random() < pVal) {
+            const weight = randomW
+              ? Math.round((wMin + Math.random() * (wMax - wMin)) * 2) / 2
+              : wMin;
+            edges.push({ source: i, target: j, weight });
+          }
+        }
+      }
+
+      window.graphState.nodes = nodes;
+      window.graphState.edges = edges;
+      window.graphState.nextNodeId = n;
+      window.graphState.directed = directed;
+      window.graphState.selectedNodeId = null;
+      window.graphState.selectedEdgeIndex = null;
+      syncGraphUI();
+    }
+
+    function clearGraph() {
+      window.graphState.nodes = [];
+      window.graphState.edges = [];
+      window.graphState.nextNodeId = 0;
+      window.graphState.selectedNodeId = null;
+      window.graphState.selectedEdgeIndex = null;
+      syncGraphUI();
+    }
+
+    function findEdgeIndex(u, v) {
+      const s = window.graphState;
+      return s.edges.findIndex(e => {
+        if (s.directed) return e.source === u && e.target === v;
+        return (e.source === u && e.target === v) || (e.source === v && e.target === u);
+      });
+    }
+
+    function syncGraphUI() {
+      const s = window.graphState;
+      const vCount = s.nodes.length;
+      const eCount = s.edges.length;
+      const assignedComms = new Set(s.nodes.filter(n => n.community > 0).map(n => n.community));
+      const maxEdges = s.directed ? vCount * (vCount - 1) : (vCount * (vCount - 1)) / 2;
+      const density = maxEdges > 0 ? (eCount / maxEdges) : 0;
+
+      document.getElementById('stat-v').textContent = vCount;
+      document.getElementById('stat-e').textContent = eCount;
+      document.getElementById('stat-c').textContent = assignedComms.size;
+      document.getElementById('stat-d').textContent = density.toFixed(3);
+
+      let selText = 'None';
+      if (s.selectedNodeId !== null) {
+        const node = s.nodes.find(n => n.id === s.selectedNodeId);
+        if (node) {
+          selText = `Node ${node.id} (C${node.community})`;
+        }
+      } else if (s.selectedEdgeIndex !== null && s.edges[s.selectedEdgeIndex]) {
+        const edge = s.edges[s.selectedEdgeIndex];
+        const arrow = s.directed ? '→' : '—';
+        selText = `Edge ${edge.source} ${arrow} ${edge.target} (w=${edge.weight})`;
+      }
+      document.getElementById('stat-sel').textContent = selText;
+
+      // Sync Source / Target dropdowns while preserving selection when possible
+      const srcSel = document.getElementById('edge-src');
+      const dstSel = document.getElementById('edge-dst');
+      const prevSrc = srcSel.value;
+      const prevDst = dstSel.value;
+      const opts = s.nodes.map(n => `<option value="${n.id}">${n.id}</option>`).join('');
+      srcSel.innerHTML = opts;
+      dstSel.innerHTML = opts;
+      if (s.selectedEdgeIndex !== null && s.edges[s.selectedEdgeIndex]) {
+        const edge = s.edges[s.selectedEdgeIndex];
+        srcSel.value = String(edge.source);
+        dstSel.value = String(edge.target);
+        document.getElementById('edge-weight').value = edge.weight;
+      } else {
+        if (s.nodes.some(n => String(n.id) === prevSrc)) srcSel.value = prevSrc;
+        if (s.nodes.some(n => String(n.id) === prevDst)) dstSel.value = prevDst;
+        else if (s.nodes.length > 1) dstSel.value = String(s.nodes[1].id);
+      }
+
+      // Sync legend active swatch
+      document.querySelectorAll('.comm-swatch').forEach(el => {
+        el.classList.toggle('active', Number(el.dataset.comm) === s.activeCommunity);
+      });
+    }
+    window.syncGraphUI = syncGraphUI;
+
+    function buildLegend() {
+      const legend = document.getElementById('comm-legend');
+      legend.innerHTML = Object.entries(COMMUNITY_COLORS).map(([id, info]) => `
+        <button type="button" class="comm-swatch" data-comm="${id}">
+          <span class="swatch-dot" style="background:${info.fill}"></span>
+          <span>${id}: ${info.name}</span>
+        </button>
+      `).join('');
+      legend.querySelectorAll('.comm-swatch').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = Number(btn.dataset.comm);
+          window.graphState.activeCommunity = cid;
+          document.getElementById('comm-select').value = String(cid);
+          syncGraphUI();
+        });
+      });
+    }
+
+    /* =====================================================================
+       Wire UI Controls
+       ===================================================================== */
+    document.getElementById('btn-generate').addEventListener('click', generateGraph);
+    document.getElementById('btn-clear').addEventListener('click', clearGraph);
+
+    document.getElementById('param-directed').addEventListener('change', e => {
+      window.graphState.directed = e.target.checked;
+      syncGraphUI();
+    });
+
+    document.getElementById('toggle-physics').addEventListener('change', e => {
+      window.graphState.physics = e.target.checked;
+    });
+
+    document.getElementById('comm-select').addEventListener('change', e => {
+      window.graphState.activeCommunity = Number(e.target.value);
+      syncGraphUI();
+    });
+
+    document.getElementById('btn-assign-comm').addEventListener('click', () => {
+      const s = window.graphState;
+      if (s.selectedNodeId === null) return;
+      const node = s.nodes.find(n => n.id === s.selectedNodeId);
+      if (node) {
+        node.community = s.activeCommunity;
+        syncGraphUI();
+      }
+    });
+
+    const paintBtn = document.getElementById('btn-paint-mode');
+    paintBtn.addEventListener('click', () => {
+      window.graphState.assignMode = !window.graphState.assignMode;
+      paintBtn.textContent = `Assign Mode: ${window.graphState.assignMode ? 'On' : 'Off'}`;
+      paintBtn.classList.toggle('btn-active', window.graphState.assignMode);
+    });
+
+    document.getElementById('btn-reset-comm').addEventListener('click', () => {
+      window.graphState.nodes.forEach(n => { n.community = 0; });
+      syncGraphUI();
+    });
+
+    document.getElementById('btn-add-node').addEventListener('click', () => {
+      const s = window.graphState;
+      const container = document.getElementById('canvas-container');
+      const cx = (container.clientWidth || 700) / 2;
+      const cy = (container.clientHeight || 460) / 2;
+      const newNode = {
+        id: s.nextNodeId++,
+        x: cx + (Math.random() - 0.5) * 60,
+        y: cy + (Math.random() - 0.5) * 60,
+        vx: 0,
+        vy: 0,
+        community: 0
+      };
+      s.nodes.push(newNode);
+      s.selectedNodeId = newNode.id;
+      s.selectedEdgeIndex = null;
+      syncGraphUI();
+    });
+
+    document.getElementById('btn-remove-node').addEventListener('click', () => {
+      const s = window.graphState;
+      if (s.selectedNodeId === null) return;
+      const id = s.selectedNodeId;
+      s.nodes = s.nodes.filter(n => n.id !== id);
+      s.edges = s.edges.filter(e => e.source !== id && e.target !== id);
+      s.selectedNodeId = null;
+      s.selectedEdgeIndex = null;
+      syncGraphUI();
+    });
+
+    document.getElementById('btn-add-edge').addEventListener('click', () => {
+      const s = window.graphState;
+      const u = parseInt(document.getElementById('edge-src').value, 10);
+      const v = parseInt(document.getElementById('edge-dst').value, 10);
+      const w = Math.max(0.1, parseFloat(document.getElementById('edge-weight').value) || 1);
+      if (isNaN(u) || isNaN(v) || u === v) return;
+      const idx = findEdgeIndex(u, v);
+      if (idx >= 0) {
+        s.edges[idx].weight = w;
+        s.selectedEdgeIndex = idx;
+      } else {
+        s.edges.push({ source: u, target: v, weight: w });
+        s.selectedEdgeIndex = s.edges.length - 1;
+      }
+      s.selectedNodeId = null;
+      syncGraphUI();
+    });
+
+    document.getElementById('btn-remove-edge').addEventListener('click', () => {
+      const s = window.graphState;
+      if (s.selectedEdgeIndex !== null) {
+        s.edges.splice(s.selectedEdgeIndex, 1);
+        s.selectedEdgeIndex = null;
+        syncGraphUI();
+        return;
+      }
+      const u = parseInt(document.getElementById('edge-src').value, 10);
+      const v = parseInt(document.getElementById('edge-dst').value, 10);
+      const idx = findEdgeIndex(u, v);
+      if (idx >= 0) {
+        s.edges.splice(idx, 1);
+        syncGraphUI();
+      }
+    });
+
+    function adjustEdgeWeight(delta) {
+      const s = window.graphState;
+      let idx = s.selectedEdgeIndex;
+      if (idx === null || !s.edges[idx]) {
+        const u = parseInt(document.getElementById('edge-src').value, 10);
+        const v = parseInt(document.getElementById('edge-dst').value, 10);
+        idx = findEdgeIndex(u, v);
+      }
+      if (idx !== null && idx >= 0 && s.edges[idx]) {
+        const nextW = Math.max(0.1, Math.round((s.edges[idx].weight + delta) * 100) / 100);
+        s.edges[idx].weight = nextW;
+        s.selectedEdgeIndex = idx;
+        syncGraphUI();
+      }
+    }
+
+    document.getElementById('btn-w-inc').addEventListener('click', () => {
+      const step = parseFloat(document.getElementById('weight-step').value) || 0.5;
+      adjustEdgeWeight(step);
+    });
+
+    document.getElementById('btn-w-dec').addEventListener('click', () => {
+      const step = parseFloat(document.getElementById('weight-step').value) || 0.5;
+      adjustEdgeWeight(-step);
+    });
+
+    /* =====================================================================
+       Live p5.js Code Editor Runner
+       ===================================================================== */
+    const codeEditor = document.getElementById('code-editor');
+    const codeError = document.getElementById('code-error');
+    const editorStatus = document.getElementById('editor-status');
+
+    function showEditorStatus(msg) {
+      editorStatus.textContent = msg;
+      clearTimeout(showEditorStatus._t);
+      showEditorStatus._t = setTimeout(() => { editorStatus.textContent = ''; }, 2500);
+    }
+
+    function runSketchCode(source) {
+      codeError.style.display = 'none';
+      codeError.textContent = '';
+      try {
+        const factory = new Function(source);
+        const sketchFn = factory();
+        if (typeof sketchFn !== 'function') {
+          throw new Error('Code must return a p5 instance sketch function (e.g., return function sketch(p) { ... }).');
+        }
+        if (currentP5Instance) {
+          currentP5Instance.remove();
+          currentP5Instance = null;
+        }
+        const container = document.getElementById('canvas-container');
+        container.innerHTML = '';
+        currentP5Instance = new p5(sketchFn, container);
+        showEditorStatus('Sketch reloaded.');
+      } catch (err) {
+        codeError.textContent = 'Error: ' + (err && err.message ? err.message : String(err));
+        codeError.style.display = 'block';
+      }
+    }
+
+    document.getElementById('btn-run-code').addEventListener('click', () => {
+      runSketchCode(codeEditor.value);
+    });
+
+    document.getElementById('btn-reset-code').addEventListener('click', () => {
+      codeEditor.value = DEFAULT_SKETCH_CODE;
+      runSketchCode(DEFAULT_SKETCH_CODE);
+      showEditorStatus('Default code restored.');
+    });
+
+    document.getElementById('btn-copy-code').addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = codeEditor.value;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showEditorStatus('Code copied.');
+      } catch (e) {
+        showEditorStatus('Could not copy.');
+      }
+      document.body.removeChild(ta);
+    });
+
+    /* Initialize on load */
+    window.addEventListener('load', () => {
+      buildLegend();
+      codeEditor.value = DEFAULT_SKETCH_CODE;
+      generateGraph();
+      runSketchCode(DEFAULT_SKETCH_CODE);
+    });
+  </script>
+</body>
+</html>
