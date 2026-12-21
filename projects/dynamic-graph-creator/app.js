@@ -151,6 +151,11 @@ function setMode(nextMode) {
 /* =====================================================================
    Graph Generation
    ===================================================================== */
+function clearAlgoStatus() {
+  const algoStatus = document.getElementById('algo-status');
+  if (algoStatus) algoStatus.textContent = '';
+}
+
 function generateGraph() {
   const nInput = parseInt(document.getElementById('param-n').value, 10);
   const n = Math.max(1, Math.min(50, isNaN(nInput) ? 10 : nInput));
@@ -201,6 +206,7 @@ function generateGraph() {
   s.selectedNodeId = null;
   s.selectedEdgeIndex = null;
   s.pendingEdgeSource = null;
+  clearAlgoStatus();
   syncGraphUI();
 }
 
@@ -212,6 +218,7 @@ function clearGraph() {
   s.selectedNodeId = null;
   s.selectedEdgeIndex = null;
   s.pendingEdgeSource = null;
+  clearAlgoStatus();
   syncGraphUI();
 }
 
@@ -494,7 +501,36 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.getElementById('btn-reset-comm').addEventListener('click', () => {
     window.graphState.nodes.forEach(n => { n.community = 0; });
+    clearAlgoStatus();
     syncGraphUI();
+  });
+
+  // Automatic community detection: Louvain & Leiden
+  function applyCommunityAlgorithm(name, fn) {
+    const s = window.graphState;
+    const algoStatus = document.getElementById('algo-status');
+    if (!s.nodes.length) {
+      if (algoStatus) algoStatus.textContent = 'Add or generate nodes first.';
+      return;
+    }
+    const result = fn(s.nodes, s.edges);
+    for (const n of s.nodes) {
+      n.community = result.communities.get(n.id) || 0;
+    }
+    syncGraphUI();
+    if (currentP5Instance && typeof currentP5Instance.redraw === 'function') {
+      currentP5Instance.redraw();
+    }
+    if (algoStatus) {
+      algoStatus.textContent = `${name}: ${result.count} comms · Q = ${result.modularity.toFixed(3)}`;
+    }
+  }
+
+  document.getElementById('btn-run-louvain').addEventListener('click', () => {
+    applyCommunityAlgorithm('Louvain', window.CommunityAlgorithms.runLouvain);
+  });
+  document.getElementById('btn-run-leiden').addEventListener('click', () => {
+    applyCommunityAlgorithm('Leiden', window.CommunityAlgorithms.runLeiden);
   });
 
   // Instant node/selection actions
@@ -571,6 +607,7 @@ document.addEventListener('DOMContentLoaded', () => {
         s.selectedEdgeIndex = null;
         s.pendingEdgeSource = null;
         document.getElementById('param-directed').checked = s.directed;
+        clearAlgoStatus();
         syncGraphUI();
         if (currentP5Instance && typeof currentP5Instance.redraw === 'function') {
           currentP5Instance.redraw();

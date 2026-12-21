@@ -6,15 +6,16 @@
   <title>Dynamic Graph Creator &amp; Community Editor</title>
 
   <!-- Shared theme & page styles -->
-  <link rel="stylesheet" href="../../assets/theme.css?v=20261221e" />
-  <link rel="stylesheet" href="./style.css?v=20261221e" />
-  <script src="../../assets/theme.js?v=20261221e"></script>
+  <link rel="stylesheet" href="../../assets/theme.css?v=20261221f" />
+  <link rel="stylesheet" href="./style.css?v=20261221f" />
+  <script src="../../assets/theme.js?v=20261221f"></script>
 
   <!-- p5.js CDN & split application scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js" defer></script>
-  <script src="./io.js?v=20261221e" defer></script>
-  <script src="./sketch.js?v=20261221e" defer></script>
-  <script src="./app.js?v=20261221e" defer></script>
+  <script src="./io.js?v=20261221f" defer></script>
+  <script src="./algorithms.js?v=20261221f" defer></script>
+  <script src="./sketch.js?v=20261221f" defer></script>
+  <script src="./app.js?v=20261221f" defer></script>
 </head>
 <body>
 
@@ -156,6 +157,12 @@
           </div>
           <div id="current-communities" class="comm-list">
             <!-- Populated by app.js -->
+          </div>
+          <div class="comm-panel-actions">
+            <div class="comm-actions-label">Auto-detect</div>
+            <button type="button" id="btn-run-louvain" class="btn comm-algo-btn" title="Detect communities using the weighted Louvain algorithm (multi-level modularity optimization)">Apply Louvain</button>
+            <button type="button" id="btn-run-leiden" class="btn comm-algo-btn" title="Detect communities using the weighted Leiden algorithm (refined local moving guaranteeing well-connected communities)">Apply Leiden</button>
+            <div id="algo-status" class="algo-status" role="status" aria-live="polite"></div>
           </div>
         </aside>
       </div>

@@ -436,6 +436,37 @@ body.dark-mode .swatch-dot {
   gap: 6px;
   padding: 10px;
   overflow-y: auto;
+  flex: 1;
+}
+
+.comm-panel-actions {
+  border-top: 1px solid var(--border);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: var(--surface);
+}
+
+.comm-actions-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.comm-algo-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.algo-status {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--status);
+  min-height: 1em;
+  line-height: 1.3;
 }
 
 .comm-row {
@@ -762,6 +793,6 @@ body.dark-mode #canvas-wrapper {
   .comm-panel {
     border-left: none;
     border-top: 1px solid var(--border);
-    max-height: 240px;
+    max-height: 340px;
   }
 }
