@@ -6,14 +6,15 @@
   <title>Dynamic Graph Creator &amp; Community Editor</title>
 
   <!-- Shared theme & page styles -->
-  <link rel="stylesheet" href="../../assets/theme.css?v=20261221b" />
-  <link rel="stylesheet" href="./style.css?v=20261221b" />
-  <script src="../../assets/theme.js?v=20261221b"></script>
+  <link rel="stylesheet" href="../../assets/theme.css?v=20261221c" />
+  <link rel="stylesheet" href="./style.css?v=20261221c" />
+  <script src="../../assets/theme.js?v=20261221c"></script>
 
   <!-- p5.js CDN & split application scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js" defer></script>
-  <script src="./sketch.js?v=20261221b" defer></script>
-  <script src="./app.js?v=20261221b" defer></script>
+  <script src="./io.js?v=20261221c" defer></script>
+  <script src="./sketch.js?v=20261221c" defer></script>
+  <script src="./app.js?v=20261221c" defer></script>
 </head>
 <body>
 
@@ -76,6 +77,10 @@
         <div class="controls-inline">
           <button type="button" id="btn-generate" class="btn btn-primary" title="Generate a new random Erdős–Rényi graph G(N, p) with the current parameters">Generate</button>
           <button type="button" id="btn-clear" class="btn btn-danger" title="Remove all nodes and edges from the canvas">Clear</button>
+          <span class="strip-divider" aria-hidden="true"></span>
+          <input type="file" id="dataset-file-input" class="visually-hidden" accept=".json,.gml,.csv,.tsv,.txt,.edgelist,.dat" aria-label="Upload graph dataset file" />
+          <button type="button" id="btn-upload" class="btn" title="Upload a graph dataset (.json node-link, .gml, or .txt/.csv/.tsv edge list; supports communities and weights)">Upload</button>
+          <button type="button" id="btn-download" class="btn" title="Download the current graph as Node-Link JSON (same format accepted by Upload; preserves positions, communities, and weights)">Download</button>
         </div>
       </div>
 
@@ -158,6 +163,7 @@
           <span title="Number of distinct assigned communities (excluding 0 — None)">Communities: <strong id="stat-c">0</strong></span>
           <span title="Graph density: |E| divided by the maximum possible number of edges">Density: <strong id="stat-d">0.000</strong></span>
           <span title="Currently selected node or edge">Selected: <strong id="stat-sel">None</strong></span>
+          <span id="dataset-status" class="dataset-status" role="status" aria-live="polite"></span>
         </div>
         <span class="shortcut-hint">Esc: Select &middot; Del: Delete &middot; Enter in Weight: Apply</span>
       </div>

@@ -468,6 +468,29 @@ body.dark-mode .canvas-hint {
   color: var(--muted);
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.dataset-status {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--status);
+  margin-left: 6px;
+}
+
+.dataset-status.is-error {
+  color: var(--danger);
+}
+
 /* Right Column: Live p5.js Code Editor */
 .editor-panel {
   position: sticky;

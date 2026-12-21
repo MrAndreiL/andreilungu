@@ -453,6 +453,70 @@ document.addEventListener('DOMContentLoaded', () => {
     setZoom(1);
   });
 
+  // Dataset Upload & Download (Node-Link JSON, GML, Edge List)
+  const fileInput = document.getElementById('dataset-file-input');
+  const statusEl = document.getElementById('dataset-status');
+
+  function showDatasetStatus(msg, isError) {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.classList.toggle('is-error', Boolean(isError));
+    clearTimeout(showDatasetStatus._t);
+    showDatasetStatus._t = setTimeout(() => {
+      statusEl.textContent = '';
+      statusEl.classList.remove('is-error');
+    }, isError ? 5000 : 3500);
+  }
+
+  document.getElementById('btn-upload').addEventListener('click', () => {
+    fileInput.value = '';
+    fileInput.click();
+  });
+
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const container = document.getElementById('canvas-container');
+        const parsed = window.GraphIO.parseDataset(
+          String(reader.result || ''),
+          file.name,
+          container.clientWidth || 900,
+          container.clientHeight || 600
+        );
+        const s = window.graphState;
+        s.nodes = parsed.nodes;
+        s.edges = parsed.edges;
+        s.directed = parsed.directed;
+        s.nextNodeId = parsed.nextNodeId;
+        s.selectedNodeId = null;
+        s.selectedEdgeIndex = null;
+        s.pendingEdgeSource = null;
+        document.getElementById('param-directed').checked = s.directed;
+        syncGraphUI();
+        if (currentP5Instance && typeof currentP5Instance.redraw === 'function') {
+          currentP5Instance.redraw();
+        }
+        showDatasetStatus(`Loaded ${parsed.format}: ${s.nodes.length} nodes, ${s.edges.length} edges.`, false);
+      } catch (err) {
+        showDatasetStatus(`Upload error: ${err && err.message ? err.message : String(err)}`, true);
+      }
+    };
+    reader.onerror = () => {
+      showDatasetStatus('Could not read the selected file.', true);
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById('btn-download').addEventListener('click', () => {
+    const json = window.GraphIO.serializeNodeLinkJSON(window.graphState);
+    const stamp = new Date().toISOString().slice(0, 10);
+    window.GraphIO.triggerDownload(json, `dynamic-graph-${stamp}.json`);
+    showDatasetStatus('Downloaded Node-Link JSON.', false);
+  });
+
   // Toggle Code Editor Sidebar
   const mainEl = document.querySelector('main');
   const toggleCodeBtn = document.getElementById('btn-toggle-code');

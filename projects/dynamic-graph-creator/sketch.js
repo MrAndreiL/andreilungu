@@ -269,9 +269,13 @@ window.createGraphSketch = function sketch(p) {
 
     // Draw nodes
     const r = 16;
+    const paletteIds = Object.keys(s.communityColors).map(Number).filter(id => id > 0);
     for (let n of s.nodes) {
-      const isUnassigned = (n.community === 0 || !s.communityColors[n.community]);
-      const comm = s.communityColors[n.community] || s.communityColors[0];
+      const isUnassigned = (n.community === 0 || n.community === undefined || n.community === null);
+      const colorKey = s.communityColors[n.community]
+        ? n.community
+        : (!isUnassigned && paletteIds.length ? paletteIds[(Math.abs(n.community) - 1) % paletteIds.length] : 0);
+      const comm = s.communityColors[colorKey] || s.communityColors[0];
       const isSelected = (s.selectedNodeId === n.id);
       const isPending = (mode === 'add-edge' && s.pendingEdgeSource === n.id);
       const isHovered = (hoveredNodeId === n.id);
