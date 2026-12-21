@@ -5,24 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dynamic Graph Creator &amp; Community Editor</title>
 
+  <!-- Shared theme styles & script -->
+  <link rel="stylesheet" href="../../assets/theme.css" />
+  <script src="../../assets/theme.js"></script>
+
   <!-- p5.js CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
 
   <style>
-    :root {
-      --bg: #ffffff;
-      --surface: #fafafa;
-      --text: #222222;
-      --muted: #555555;
-      --border: #e2e2e2;
-      --border-strong: #cccccc;
-      --link: #1a4d8f;
-      --link-hover: #0f3261;
-      --font-serif: Georgia, "Source Serif 4", "Times New Roman", serif;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
     * {
       box-sizing: border-box;
     }
@@ -58,6 +48,14 @@
     .header-inner {
       max-width: 1400px;
       margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-text {
+      min-width: 0;
     }
 
     .back-link {
@@ -144,7 +142,7 @@
       padding: 5px 8px;
       border: 1px solid var(--border-strong);
       border-radius: 2px;
-      background: #ffffff;
+      background: var(--bg);
       color: var(--text);
       height: 30px;
     }
@@ -181,7 +179,7 @@
       height: 30px;
       padding: 0 11px;
       border: 1px solid var(--border-strong);
-      background: #ffffff;
+      background: var(--bg);
       color: var(--text);
       cursor: pointer;
       border-radius: 2px;
@@ -189,8 +187,8 @@
     }
 
     button.btn:hover {
-      background: #f4f4f4;
-      border-color: #999999;
+      background: var(--hover-bg);
+      border-color: var(--hover-border);
     }
 
     button.btn-primary {
@@ -205,17 +203,17 @@
     }
 
     button.btn-danger {
-      color: #9e2a2b;
-      border-color: #d9b5b5;
+      color: var(--danger);
+      border-color: var(--danger-border);
     }
 
     button.btn-danger:hover {
-      background: #fdf2f2;
-      border-color: #9e2a2b;
+      background: var(--danger-bg);
+      border-color: var(--danger);
     }
 
     button.btn-active {
-      background: #e9f0f8;
+      background: var(--active-bg);
       border-color: var(--link);
       color: var(--link);
       font-weight: 600;
@@ -224,7 +222,7 @@
     /* Canvas Container */
     #canvas-wrapper {
       border: 1px solid var(--border);
-      background: #ffffff;
+      background: var(--bg);
       position: relative;
       width: 100%;
       height: 460px;
@@ -293,12 +291,13 @@
       font-size: 0.78rem;
       padding: 2px 7px;
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--bg);
+      color: var(--text);
       cursor: pointer;
     }
 
     .comm-swatch.active {
-      border-color: #222;
+      border-color: var(--text);
       font-weight: 600;
     }
 
@@ -306,8 +305,15 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      border: 1px solid rgba(0,0,0,0.25);
+      background: #e6e6e6;
+      border: 1px solid rgba(0, 0, 0, 0.25);
       display: inline-block;
+    }
+
+    html.dark-mode .swatch-dot,
+    body.dark-mode .swatch-dot {
+      background: #2e3238;
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
     /* Right Column: Code Editor */
@@ -326,8 +332,8 @@
       line-height: 1.5;
       padding: 12px;
       border: 1px solid var(--border-strong);
-      background: #fafafa;
-      color: #1f2328;
+      background: var(--surface);
+      color: var(--text);
       resize: vertical;
       tab-size: 2;
       white-space: pre;
@@ -345,7 +351,7 @@
 
     .status-inline {
       font-size: 0.8rem;
-      color: #215732;
+      color: var(--status);
       margin-left: 4px;
     }
 
@@ -353,9 +359,9 @@
       display: none;
       margin-top: 10px;
       padding: 8px 10px;
-      border: 1px solid #d9b5b5;
-      background: #fdf2f2;
-      color: #9e2a2b;
+      border: 1px solid var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger);
       font-family: var(--font-mono);
       font-size: 0.78rem;
       white-space: pre-wrap;
@@ -365,6 +371,51 @@
       font-size: 0.78rem;
       color: var(--muted);
       margin-top: 8px;
+    }
+
+    /* Dark-mode surface separation for panels and controls */
+    html.dark-mode .panel,
+    body.dark-mode .panel {
+      background: var(--surface);
+    }
+
+    html.dark-mode input[type="number"],
+    body.dark-mode input[type="number"],
+    html.dark-mode input[type="text"],
+    body.dark-mode input[type="text"],
+    html.dark-mode select,
+    body.dark-mode select,
+    html.dark-mode button.btn,
+    body.dark-mode button.btn,
+    html.dark-mode .comm-swatch,
+    body.dark-mode .comm-swatch,
+    html.dark-mode textarea#code-editor,
+    body.dark-mode textarea#code-editor {
+      background: var(--card-bg);
+    }
+
+    html.dark-mode button.btn:hover,
+    body.dark-mode button.btn:hover {
+      background: var(--hover-bg);
+      border-color: var(--hover-border);
+    }
+
+    html.dark-mode button.btn-danger:hover,
+    body.dark-mode button.btn-danger:hover {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    html.dark-mode button.btn-active,
+    body.dark-mode button.btn-active {
+      background: var(--active-bg);
+      border-color: var(--link);
+      color: var(--link);
+    }
+
+    html.dark-mode #canvas-wrapper,
+    body.dark-mode #canvas-wrapper {
+      background: #161616;
     }
 
     @media (max-width: 980px) {
@@ -385,11 +436,33 @@
   <!-- Header -->
   <header>
     <div class="header-inner">
-      <a href="../../" class="back-link">&larr; Back to Projects</a>
-      <h1>Dynamic Graph Creator</h1>
-      <p class="subtitle">
-        Interactive p5.js sandbox for constructing dynamic graphs, assigning communities, and editing topology and edge weights.
-      </p>
+      <div class="header-text">
+        <a href="../../" class="back-link">&larr; Back to Projects</a>
+        <h1>Dynamic Graph Creator</h1>
+        <p class="subtitle">
+          Interactive p5.js sandbox for constructing dynamic graphs, assigning communities, and editing topology and edge weights.
+        </p>
+      </div>
+      <button id="theme-toggle" class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <span class="theme-switch-icons" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+          </svg>
+        </span>
+        <span class="theme-switch-thumb" aria-hidden="true">
+          <svg class="icon-sun-thumb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon-thumb" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+          </svg>
+        </span>
+      </button>
     </div>
   </header>
 
@@ -671,7 +744,21 @@ return function sketch(p) {
 
   p.draw = function () {
     const s = window.graphState;
-    p.background(255);
+    const isDark = window.getIsDarkMode ? window.getIsDarkMode() : false;
+    const palette = {
+      bg: isDark ? '#161616' : '#ffffff',
+      edge: isDark ? '#5a5f66' : '#999999',
+      edgeSelected: isDark ? '#6ea8fe' : '#1a4d8f',
+      arrow: isDark ? '#8b949e' : '#666666',
+      labelBg: isDark ? [22, 22, 22, 235] : [255, 255, 255, 230],
+      labelText: isDark ? '#d4d4d4' : '#444444',
+      unassignedFill: isDark ? '#2e3238' : '#e6e6e6',
+      unassignedStroke: isDark ? '#8b949e' : '#333333',
+      unassignedText: isDark ? '#e6e6e6' : '#222222',
+      assignedStroke: isDark ? 'rgba(255,255,255,0.28)' : null
+    };
+
+    p.background(palette.bg);
     applyForces();
 
     // Draw edges
@@ -683,12 +770,12 @@ return function sketch(p) {
 
       const isSelected = (s.selectedEdgeIndex === i);
       const sw = p.constrain(1 + e.weight * 0.45, 1, 5.5);
-      p.stroke(isSelected ? '#1a4d8f' : '#999999');
+      p.stroke(isSelected ? palette.edgeSelected : palette.edge);
       p.strokeWeight(isSelected ? sw + 1.2 : sw);
       p.line(a.x, a.y, b.x, b.y);
 
       if (s.directed) {
-        p.fill(isSelected ? '#1a4d8f' : '#666666');
+        p.fill(isSelected ? palette.edgeSelected : palette.arrow);
         drawArrow(a.x, a.y, b.x, b.y, 19);
       }
 
@@ -697,10 +784,10 @@ return function sketch(p) {
       const my = (a.y + b.y) / 2;
       const label = Number(e.weight).toFixed(1).replace(/\\.0$/, '');
       p.noStroke();
-      p.fill(255, 255, 255, 230);
+      p.fill(...palette.labelBg);
       p.rectMode(p.CENTER);
       p.rect(mx, my, label.length * 7 + 8, 15, 2);
-      p.fill(isSelected ? '#1a4d8f' : '#444444');
+      p.fill(isSelected ? palette.edgeSelected : palette.labelText);
       p.textAlign(p.CENTER, p.CENTER);
       p.textSize(11);
       p.text(label, mx, my);
@@ -709,24 +796,31 @@ return function sketch(p) {
     // Draw nodes
     const r = 16;
     for (let n of s.nodes) {
+      const isUnassigned = (n.community === 0 || !s.communityColors[n.community]);
       const comm = s.communityColors[n.community] || s.communityColors[0];
       const isSelected = (s.selectedNodeId === n.id);
 
       if (isSelected) {
         p.noFill();
-        p.stroke('#1a4d8f');
+        p.stroke(palette.edgeSelected);
         p.strokeWeight(2.5);
         p.circle(n.x, n.y, r * 2 + 10);
       }
 
-      p.fill(comm.fill);
-      p.stroke(isSelected ? '#1a4d8f' : comm.stroke);
+      p.fill(isUnassigned ? palette.unassignedFill : comm.fill);
+      p.stroke(
+        isSelected
+          ? palette.edgeSelected
+          : isUnassigned
+            ? palette.unassignedStroke
+            : (palette.assignedStroke || comm.stroke)
+      );
       p.strokeWeight(isSelected ? 2 : 1.5);
       p.circle(n.x, n.y, r * 2);
 
       // Contrast text color
       p.noStroke();
-      p.fill(n.community === 0 ? '#222222' : '#ffffff');
+      p.fill(isUnassigned ? palette.unassignedText : '#ffffff');
       p.textAlign(p.CENTER, p.CENTER);
       p.textSize(12);
       p.text(n.id, n.x, n.y + 0.5);
@@ -923,7 +1017,7 @@ return function sketch(p) {
       const legend = document.getElementById('comm-legend');
       legend.innerHTML = Object.entries(COMMUNITY_COLORS).map(([id, info]) => `
         <button type="button" class="comm-swatch" data-comm="${id}">
-          <span class="swatch-dot" style="background:${info.fill}"></span>
+          <span class="swatch-dot"${id === '0' ? '' : ` style="background:${info.fill}"`}></span>
           <span>${id}: ${info.name}</span>
         </button>
       `).join('');

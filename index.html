@@ -6,47 +6,14 @@
   <title>Andrei Lungu — Computer Science PhD Student</title>
   <meta name="description" content="Academic homepage of Andrei Lungu, PhD Student in Computer Science at Alexandru Ioan Cuza University of Iași. Researching Machine Learning for Dynamic Community Detection in Large Dynamic Graphs." />
 
+  <!-- Shared theme styles & script -->
+  <link rel="stylesheet" href="./assets/theme.css" />
+  <script src="./assets/theme.js"></script>
+
   <!-- Marked.js for clean Markdown rendering -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
-    :root {
-      --bg: #ffffff;
-      --text: #222222;
-      --muted: #555555;
-      --border: #e5e5e5;
-      --link: #1a4d8f;
-      --link-hover: #0f3261;
-      --card-bg: #f8f9fa;
-      --code-bg: #f5f5f5;
-      --input-border: #d0d0d0;
-      --sep: #cccccc;
-      --danger: #9e2a2b;
-      --status: #215732;
-      --switch-track: #d4d8de;
-      --switch-thumb: #ffffff;
-      --font-serif: Georgia, "Source Serif 4", "Times New Roman", serif;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    body.dark-mode {
-      --bg: #121212;
-      --text: #e6e6e6;
-      --muted: #a0a0a0;
-      --border: #2e2e2e;
-      --link: #6ea8fe;
-      --link-hover: #9ec5fe;
-      --card-bg: #1e1e1e;
-      --code-bg: #1e1e1e;
-      --input-border: #444444;
-      --sep: #555555;
-      --danger: #f28b82;
-      --status: #6ee7b7;
-      --switch-track: #3a5a8c;
-      --switch-thumb: #f4f7fb;
-    }
-
     * {
       box-sizing: border-box;
     }
@@ -129,82 +96,6 @@
     nav a:hover {
       color: var(--text);
       text-decoration: none;
-    }
-
-    /* Theme Toggle Switch */
-    .theme-switch {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      width: 58px;
-      height: 30px;
-      padding: 3px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--switch-track);
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.2s ease;
-    }
-
-    .theme-switch:hover {
-      border-color: var(--muted);
-    }
-
-    .theme-switch:focus-visible {
-      outline: 2px solid var(--link);
-      outline-offset: 2px;
-    }
-
-    .theme-switch-thumb {
-      position: relative;
-      z-index: 2;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--switch-thumb);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-      display: grid;
-      place-items: center;
-      color: #222222;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease;
-    }
-
-    body.dark-mode .theme-switch-thumb {
-      transform: translateX(28px);
-      color: #121212;
-    }
-
-    .theme-switch-icons {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 7px;
-      pointer-events: none;
-      color: var(--muted);
-    }
-
-    body.dark-mode .theme-switch-icons {
-      color: #dce7f7;
-    }
-
-    .theme-switch svg {
-      width: 13px;
-      height: 13px;
-      display: block;
-    }
-
-    .icon-sun-thumb,
-    .icon-moon-thumb {
-      width: 13px;
-      height: 13px;
-    }
-
-    body:not(.dark-mode) .icon-moon-thumb,
-    body.dark-mode .icon-sun-thumb {
-      display: none;
     }
 
     /* Sections */
@@ -597,29 +488,7 @@
       border-color: var(--muted);
     }
 
-    /* Dark Mode Overrides */
-    body.dark-mode,
-    body.dark-mode main,
-    body.dark-mode section,
-    body.dark-mode footer,
-    body.dark-mode #projects,
-    body.dark-mode .project-subsection,
-    body.dark-mode .project-card {
-      background-color: var(--bg);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    body.dark-mode .project-card {
-      background-color: var(--card-bg);
-    }
-
-    body.dark-mode #projects a,
-    body.dark-mode #articles a,
-    body.dark-mode #about a {
-      color: var(--link);
-    }
-
+    /* Page-specific Dark Mode Overrides */
     body.dark-mode input[type="text"],
     body.dark-mode input[type="date"],
     body.dark-mode textarea,
@@ -633,24 +502,10 @@
       border-color: var(--input-border);
     }
 
-    body.dark-mode .tab-btn,
-    body.dark-mode .prose code,
-    body.dark-mode .prose pre {
-      background: var(--code-bg);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
     body.dark-mode button.btn:hover,
     body.dark-mode .modal-close:hover {
-      background: #2a2a2a;
-      border-color: #666666;
-    }
-
-    body.dark-mode button.btn-primary {
-      background: var(--link);
-      border-color: var(--link);
-      color: #121212;
+      background: var(--hover-bg);
+      border-color: var(--hover-border);
     }
 
     /* Footer */
@@ -1027,32 +882,6 @@
     });
 
     window.addEventListener('load', renderArticles);
-  </script>
-  <script>
-    const toggleBtn = document.getElementById('theme-toggle');
-
-    function applyTheme(isDark) {
-      document.body.classList.toggle('dark-mode', isDark);
-      document.documentElement.classList.toggle('dark-mode', isDark);
-      toggleBtn.setAttribute('aria-checked', String(isDark));
-      toggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-      toggleBtn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-    }
-
-    // Apply saved preference on page load
-    applyTheme(localStorage.getItem('theme') === 'dark');
-
-    toggleBtn.addEventListener('click', () => {
-      const isDark = !document.body.classList.contains('dark-mode');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      applyTheme(isDark);
-    });
-
-    window.addEventListener('storage', (e) => {
-      if (e.key === 'theme') {
-        applyTheme(e.newValue === 'dark');
-      }
-    });
   </script>
 </body>
 </html>
